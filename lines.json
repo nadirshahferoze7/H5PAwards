@@ -1,0 +1,162 @@
+{
+  "0-0": [
+    "Welcome to Willow Hospital. Today, you’re Alex, a patient. Tomorrow, you’ll lead a project to improve check-in. During your visit, notice where you lose time.",
+    "Ava"
+  ],
+  "1-0": [
+    "Good morning. To check you in, I need your address and phone number. Enter both on the form.",
+    "Emma"
+  ],
+  "2-0": [
+    "Welcome. I need your address and phone number for our nursing record.",
+    "Andrew"
+  ],
+  "3-0": [
+    "Reception and nursing use separate records. I can see your appointment, but I can’t see the contact details you gave reception.",
+    "Andrew"
+  ],
+  "4-0": [
+    "Enter your address and phone number here. When you’re done, take a seat in the waiting area.",
+    "Andrew"
+  ],
+  "5-0": [
+    "You’ve filled in two forms for one visit. Which two steps could the clinic remove without skipping the identity check?",
+    "Ava"
+  ],
+  "6-0": [
+    "Both teams need your details. Typing them twice adds a delay and another chance to make a mistake. Lean helps teams find unnecessary work. This kind of extra work is called overprocessing.",
+    "Ava"
+  ],
+  "7-0": [
+    "You’re now the hospital administrator. The director wants a shorter check-in without more errors. These figures show how the clinic works today. This is your baseline.",
+    "Ava"
+  ],
+  "8-0": [
+    "A project charter names the team, defines the work and sets a goal. You have four weeks to launch. Which plan will help the director measure both speed and accuracy?",
+    "Ava"
+  ],
+  "9-0": [
+    "A hospital-wide project would stretch the team. Measuring speed alone could hide mistakes. The director asks you to focus on one clinic and track both time and errors.",
+    "Ava"
+  ],
+  "10-0": [
+    "A pilot is a small trial. Your team will test one change in the outpatient clinic. Check-in must take less than twelve minutes, with errors in no more than three records per hundred.",
+    "Ava"
+  ],
+  "11-0": [
+    "We record the address and phone number at check-in.",
+    "Emma"
+  ],
+  "11-1": [
+    "I can see the appointment, but not the contact details.",
+    "Andrew"
+  ],
+  "11-2": [
+    "We can link both desks to one record using the medical record number.",
+    "Aria"
+  ],
+  "11-3": [
+    "Which option removes duplicate entry?",
+    "Ava"
+  ],
+  "12-0": [
+    "Extra staff or a paper copy might shorten the queue, but nursing would still have to type the details again. The team agrees to train staff and test one shared record.",
+    "Ava"
+  ],
+  "13-0": [
+    "After training, reception enters the details once. Nursing opens the same record. You’ll collect four weeks of results before deciding whether to expand.",
+    "Ava"
+  ],
+  "14-0": [
+    "Check-in is down to five minutes. Other clinics want to join. Look at all four measures before we decide. What do you recommend?",
+    "Brian"
+  ],
+  "15-0": [
+    "Staff tried to reach three patients and found three wrong numbers. Expanding could spread the problem. Returning to paper would restore the delay. The director pauses the rollout so you can investigate.",
+    "Ava"
+  ],
+  "16-0": [
+    "The number of errors rose from three to fourteen in every hundred records. Follow one record through the clinic to see what went wrong. In Lean, this is called a Gemba walk. You go to the workplace and watch how the team does the work.",
+    "Ava"
+  ],
+  "17-0": [
+    "For returning patients, the address and phone number are already filled in. I can finish check-in without asking if anything has changed.",
+    "Emma"
+  ],
+  "18-0": [
+    "I check the patient’s identity. When I see a completed contact section, I assume reception has confirmed those details.",
+    "Andrew"
+  ],
+  "19-0": [
+    "The system displays the last saved details. The project brief said to remove duplicate typing. It didn’t say who should check for changes.",
+    "Aria"
+  ],
+  "20-0": [
+    "I moved six months ago and changed my phone number. Nobody asked me about it today. I thought the clinic already knew.",
+    "Sonia"
+  ],
+  "21-0": [
+    "Reception could skip the check. Nursing assumed it was done. The patient thought the record was current. Which gap can the clinic fix?",
+    "Ava"
+  ],
+  "22-0": [
+    "Patients can’t correct an old address if they never see it. The clinic needs to decide who will show them the details and ask about changes.",
+    "Ava"
+  ],
+  "23-0": [
+    "Start with the problem. Ask yourself, “Why did this happen?” Then ask the same question about each answer. This is the Five Whys technique. Here, no one was assigned to confirm the patient’s details.",
+    "Ava"
+  ],
+  "24-0": [
+    "Kaizen means making small improvements with the people doing the work. What could reception try without bringing back the second form?",
+    "Ava"
+  ],
+  "25-0": [
+    "Typing the details twice gives us two versions to compare. Instead, reception will show patients the existing details and update only what has changed.",
+    "Andrew"
+  ],
+  "26-0": [
+    "We’ll test one change at one reception desk for a week. We’ll ask patients to confirm their details, time each visit and check a hundred records for errors.",
+    "Emma"
+  ],
+  "27-0": [
+    "You planned the trial and ran it. Now check the results and act on them. That’s the Plan, Do, Check, Act cycle. Which approach meets both project goals?",
+    "Ava"
+  ],
+  "28-0": [
+    "Removing the check saves one minute but risks outdated records. The trial met both targets. The team keeps confirmation at reception and schedules weekly reviews.",
+    "Ava"
+  ],
+  "29-0": [
+    "A month later, you return as Alex. Your new address is number eight on Maple Lane. Look at the address on file. What do you tell the receptionist?",
+    "Ava"
+  ],
+  "30-0": [
+    "The record still says Willow Street. When the receptionist reads it back, you catch the mistake and give your new address. Reception updates the record.",
+    "Ava"
+  ],
+  "31-0": [
+    "I’ve checked your identity. Your new address on Maple Lane is already in the record. You’re ready for your appointment.",
+    "Andrew"
+  ],
+  "32-0": [
+    "Your project is complete. Patients now spend six minutes checking in, down from twelve. Errors dropped from three per hundred records to one. Staff still check identity, and patients fill in just one form.",
+    "Ava"
+  ],
+  "closing-0": [
+    "Well done. Your team cut the time it takes to check in from twelve minutes to six. Patient satisfaction rose from sixty-five percent to ninety-five percent.",
+    "Ava"
+  ],
+  "closing-1": [
+    "As Alex, you saw how much time a second form could waste. As the project lead, you set a goal and tested a change in one clinic.",
+    "Ava"
+  ],
+  "closing-2": [
+    "When errors rose, you followed a record from one desk to the next. You kept asking why, until you found the missing step. No one was checking for changes.",
+    "Ava"
+  ],
+  "closing-3": [
+    "Your team tried one quick confirmation, checked the results, and kept what worked. Now Alex only needs to fill in one form.",
+    "Ava"
+  ]
+}
