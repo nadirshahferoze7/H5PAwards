@@ -19,7 +19,7 @@ paths=routes(0,{i:[n for l,n in v[3]] for i,v in enumerate(s)},32)
 assert len(paths)==576 and set().union(*map(set,paths))==set(range(33))
 assert all(t[-1]==32 and all(a in t for a in d['starts']) for t in paths)
 assert len({hashlib.sha256(p.read_bytes()).digest() for p in dist.glob('visit-v3-*.mp3')})==33
-files=list((dist/'downloads').glob('*.h5p'))
+files=list((dist/'downloads').glob('*_v4.1*.h5p'))
 assert len(files)==2
 for path in files:
  with zipfile.ZipFile(path) as z:
@@ -30,6 +30,10 @@ for path in files:
   assert b['endScreens'][0]['endScreenImage']['path']=='images/celebration.png'
   assert d['completion'] in b['endScreens'][0]['endScreenSubtitle']
   assert b['l10n']['startScreenButtonText']=='Start with narration'
+  opening=d['opening']
+  assert opening['title']==b['startScreen']['startScreenTitle'] and opening['button']==b['l10n']['startScreenButtonText']
+  paragraphs=re.findall('<p>(.*?)</p>',b['startScreen']['startScreenSubtitle'])
+  assert [html.unescape(re.sub('<[^>]+>','',a)) for a in paragraphs]==[opening['challenge'],opening['purpose'],*[' '.join(step) for step in opening['steps']],opening['note']]
   nodes=b['content']
   presentations=[k for k,row in enumerate(nodes) if 'CoursePresentation' in row['type']['library']]
   assert len(presentations)==34 and len(nodes)==42

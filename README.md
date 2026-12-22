@@ -1,18 +1,22 @@
 # The Patient Journey
 
-**Version 4 · Four acts · Willow Hospital**
+**Version 4.1 · Four acts · Willow Hospital**
 
-Why does Alex have to fill in the same form twice? First you experience the delay as a patient. Then you lead a project to reduce it. The pilot cuts check-in time, but errors rise. Follow a record through the clinic, find the missing check and test a change before you return as Alex.
+[Play The Patient Journey](https://patient-journey-act1-nf.workspace-290153.chatgpt.site/?v=4.1) · [Download the H5P packages](https://patient-journey-act1-nf.workspace-290153.chatgpt.site/downloads/?v=4.1)
+
+**Can you make check-in faster without increasing errors?** Start as Alex and notice what slows you down at Willow Hospital. Then take charge as the hospital administrator. Use Lean project management to test a change, investigate the results and decide what to keep. Return as Alex to experience the next visit.
+
+Version 4.1 opens with a short briefing that explains the challenge and the change of roles. Choose **Start with narration** to begin Act 1. The briefing uses the native H5P start screen and leaves all 34 narrated scenes unchanged.
 
 All patients, staff, records and results are fictional. Use invented contact details only. The illustrations and narration are AI-generated.
 
-## Get Version 4
+## Get Version 4.1
 
 | File | Use it for |
 | --- | --- |
-| [Full H5P package](dist/downloads/Patient_Journey_4_Acts_v4.h5p) | Import the activity with its H5P libraries. Installing libraries can require admin access. |
-| [Content-only H5P package](dist/downloads/Patient_Journey_4_Acts_v4_Content_Only.h5p) | Import the same activity where the compatible libraries are already installed. |
-| [Source archive](Patient_Journey_4_Acts_v4_Source.zip) | Restore the approved web files, media, two packages, script and verification code together. |
+| [Full H5P package](dist/downloads/Patient_Journey_4_Acts_v4.1.h5p) | Import the activity with its H5P libraries. Installing libraries can require admin access. |
+| [Content-only H5P package](dist/downloads/Patient_Journey_4_Acts_v4.1_Content_Only.h5p) | Import the same activity where the compatible libraries are already installed. |
+| [Source archive](Patient_Journey_4_Acts_v4.1_Source.zip) | Restore the original 4.1 handoff with the web player, media, both H5P exports, storyboard and checks. |
 | [Storyboard](STORYBOARD.md) · [Media index](MEDIA.md) | Review the dialogue, illustrated scenes, audio tracks, choices and destinations. |
 
 On the GitHub file page choose **Download raw file**. For Moodle, upload just one H5P package. The [Moodle guide](MOODLE.md) explains how to edit and test it.
@@ -37,8 +41,12 @@ From the repository root, run the following command with Python 3.
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-[Start the visit](http://127.0.0.1:8000/) or [review the ending](http://127.0.0.1:8000/#ending). The fragments `#act1` through `#act4` open each act. If automatic playback is blocked, use the narration button.
+[Open the briefing](http://127.0.0.1:8000/) or [review the ending](http://127.0.0.1:8000/#ending). The fragments `#act1` through `#act4` skip the briefing and open each act. If automatic playback is blocked, use the narration button.
 
 ## Check and maintain the release
 
 Run `python3 verify.py` to check the scenario and packages. Run `sha256sum -c SHA256SUMS` from the repository root to check the saved files. See [project status](PROJECT_STATE.md) for the test scope and [maintenance notes](MAINTENANCE.md) for the source layout.
+
+## Previous release
+
+The [Version 4 snapshot](https://github.com/nadirshahferoze7/H5PAwards/tree/d0dce2100b236ed4abea4cc0d29c81f19fd26107) preserves the earlier introduction. Its [full package](dist/downloads/Patient_Journey_4_Acts_v4.h5p), [content-only package](dist/downloads/Patient_Journey_4_Acts_v4_Content_Only.h5p) and [source ZIP](Patient_Journey_4_Acts_v4_Source.zip) remain available.
