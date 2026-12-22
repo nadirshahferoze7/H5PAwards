@@ -1,4 +1,4 @@
-const {s:scenes,starts,heads,facts,speakers,completion,recap,closing}={
+const {s:scenes,starts,heads,facts,speakers,completion,recap,closing,opening}={
   "s": [
     [
       0,
@@ -536,6 +536,27 @@ const {s:scenes,starts,heads,facts,speakers,completion,recap,closing}={
       "When errors rose, you followed a record from one desk to the next. You kept asking why, until you found the missing step. No one was checking for changes.",
       "Your team tried one quick confirmation, checked the results, and kept what worked. Now Alex only needs to fill in one form."
     ]
+  },
+  "opening": {
+    "title": "The Patient Journey",
+    "challenge": "Can you make check-in faster without increasing errors?",
+    "purpose": "In this four-act project management simulation, you’ll use Lean to spot unnecessary work and test a change at Willow Hospital.",
+    "steps": [
+      [
+        "As Alex, a patient,",
+        "notice what slows you down during check-in."
+      ],
+      [
+        "As the hospital administrator,",
+        "lead a pilot, investigate errors and use the results to decide what to change."
+      ],
+      [
+        "Back as Alex,",
+        "see how your decisions affect the next visit."
+      ]
+    ],
+    "note": "Use fictional details only.",
+    "button": "Start with narration"
   }
 }
 const main=document.querySelector('main'),audio=document.querySelector('audio'),voice=document.querySelector('#voice')
@@ -549,7 +570,22 @@ const speak=()=>audio.play().catch(sound)
 voice.onclick=()=>audio.paused?speak():audio.pause()
 audio.onplay=audio.onpause=audio.onended=sound
 function focusScreen(){main.focus({preventScroll:true});window.scrollTo(0,0)}
+function showBrief(){
+ audio.pause()
+ audio.removeAttribute('src')
+ audio.load()
+ document.body.className='launch'
+ nav.hidden=true
+ footer.hidden=true
+ document.querySelector('#photo').style.backgroundImage='url(0.jpg)'
+ main.className='brief'
+ main.innerHTML='<small>PROJECT MANAGEMENT &nbsp; / &nbsp; FOUR ACTS</small><h1>'+opening.title+'</h1><h2>'+opening.challenge+'</h2><p>'+opening.purpose+'</p><ol>'+opening.steps.map(([role,line])=>'<li><strong>'+role+'</strong> '+line+'</li>').join('')+'</ol><div class="brief-actions"><button type="button" class="primary">'+opening.button+'</button><span>'+opening.note+'</span></div>'
+ main.querySelector('button').onclick=()=>go(0)
+ focusScreen()
+}
 function go(i,auto=true){
+ document.body.classList.remove('launch')
+ nav.hidden=false
  audio.pause()
  audio.removeAttribute('src')
  audio.load()
@@ -561,7 +597,7 @@ function go(i,auto=true){
   document.querySelector('#photo').style.backgroundImage='none'
   main.className='recap'
   main.innerHTML='<div class="copy"><small>ALL FOUR ACTS COMPLETE &nbsp; / &nbsp; WILLOW HOSPITAL</small><h1>Journey complete</h1><p>'+completion+'</p><h2>Project management in practice</h2><dl>'+recap.map(([concept,lesson])=>'<div><dt>'+concept+'</dt><dd>'+lesson+'</dd></div>').join('')+'</dl><div class="end-actions"><button type="button" class="replay">Replay the journey</button><details><summary>Narration transcript</summary>'+closing.transcript.map(t=>'<p>'+t+'</p>').join('')+'</details></div></div><img class="team" src="'+closing.art+'" alt="'+closing.alt+'">'
-  main.querySelector('.replay').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);go(0)}
+  main.querySelector('.replay').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);showBrief()}
   focusScreen()
   sound()
   if(auto)speak()
@@ -617,7 +653,7 @@ if(ok)go(c[0][1]);else main.querySelector('#msg').textContent=quiz?'Hint: Typing
  focusScreen()
  if(auto)speak()
 }
-function openAct(){go(location.hash==="#ending"?-1:starts[Number(location.hash.slice(4))-1]??0,true)}
+function openAct(){if(!location.hash)return showBrief();go(location.hash==="#ending"?-1:starts[Number(location.hash.slice(4))-1]??0,true)}
 window.addEventListener('hashchange',openAct)
 window.addEventListener('pagehide',()=>audio.pause())
 openAct()

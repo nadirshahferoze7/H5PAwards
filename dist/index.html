@@ -24,6 +24,19 @@ main.recap{display:grid;width:100%;grid-template-columns:52% 48%;align-items:cen
 .end-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:22px}.end-actions summary{font-size:15px;color:#a2efdf;cursor:pointer}.end-actions details[open]{width:100%}.end-actions details p{font-size:16px;margin:12px 0}
 @media(max-width:1000px){main.recap{display:flex;flex-direction:column;gap:15px;max-width:720px;margin:auto}.recap .team{order:-1;position:static;transform:none;width:min(100%,440px);mask-image:linear-gradient(#000 76%,transparent);border-radius:14px}.recap .copy{margin-top:-42px}.recap .copy small{font-size:11px;background:#062332cc;padding:5px 0}.recap .copy>p{max-width:100%}.complete header{gap:10px}}
 @media(max-width:570px){.recap .team{max-height:80vw;object-fit:cover;object-position:50% 35%}.recap .copy{margin-top:-15px}.recap .copy h1{font-size:clamp(36px,10vw,48px)}.recap .end-actions{gap:12px}.recap .end-actions button{padding:12px}.recap dl div{display:block}}
+ 
+.launch #photo:after{background:linear-gradient(90deg,#051f2efc 1%,#052432f5 32%,#062331df 47%,#0420324a 70%,transparent 90%)}
+main.brief{width:min(55%,670px);padding:4vh 0}
+.brief h1{font-size:clamp(42px,5.2vw,86px);margin:12px 0 24px}
+.brief h2{font-size:clamp(21px,1.65vw,28px);line-height:1.25;color:#9bf2df;max-width:28em;text-wrap:balance}
+.brief p,.brief ol{font-size:clamp(17px,1.18vw,21px);line-height:1.5;max-width:34em}
+.brief ol{list-style:none;padding:0;margin:1.3em 0;counter-reset:roles}
+.brief li{position:relative;counter-increment:roles;margin:.75em 0;padding-left:2.4em}
+.brief li:before{content:counter(roles,decimal-leading-zero);position:absolute;left:0;top:.15em;color:#9bf2df;letter-spacing:.1em;font-size:.8em;font-weight:bold}
+.brief strong{color:white}
+.brief-actions{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;font-size:15px;color:#d2ebe9}
+.brief-actions button{margin:0;font-size:17px}
+@media(max-width:800px){.launch #photo{background-position:right top;background-size:auto 38vh}.launch #photo:after{background:linear-gradient(#061e2fed,transparent 12%,#09232f 37vh)}main.brief{width:100%;padding-top:20vh}.brief h1{margin-bottom:18px}.brief small{font-size:11px}.brief li{padding-left:2em}.brief p,.brief ol{font-size:16px}.brief h2{font-size:20px}}
 </style>
 <div id=photo></div><article><header><div class="brand line"><svg viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M12 1h8v11h11v8H20v11h-8V20H1v-8h11z"/></svg>Willow Hospital</div><nav><button id=voice aria-label="Play narration"></button><button id="restart"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg><span>Restart Act 1</span></button></nav></header>
-<main tabindex="-1"></main><footer></footer></article><audio></audio><script src="act.js?v=closing4"></script></html>
+<main tabindex="-1"></main><footer></footer></article><audio></audio><script src="act.js?v=brief41"></script></html>

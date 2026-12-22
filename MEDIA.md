@@ -1,9 +1,10 @@
-# Illustration and narration index · Version 4
+# Illustration and narration index · Version 4.1
 
-The website and both Moodle packages use the same 34 recordings. The numbered filenames are retained from the earlier voice revision so existing references continue to work. The new ending uses its own recording and artwork. See the [storyboard](STORYBOARD.md) for the complete script.
+The website and both Moodle packages use the same 34 recordings. The numbered filenames are retained from the earlier voice revision so existing references continue to work. The opening reuses the atrium illustration. Narration begins with track 00 after the learner selects **Start with narration**. The closing recap uses its own recording and artwork. See the [storyboard](STORYBOARD.md) for the complete script.
 
 | Scene | Screen | Illustration | Narration |
 | --- | --- | --- | --- |
+| Opening | Project challenge and roles | [Hospital atrium](dist/0.jpg) | Text only |
 | 00 | The Patient Journey | [Hospital atrium](dist/0.jpg) | [Track 00](dist/visit-v3-0.mp3) |
 | 01 | Check in at reception | [Reception](dist/1.jpg) | [Track 01](dist/visit-v3-1.mp3) |
 | 02 | At the nursing station | [Nursing station](dist/2.jpg) | [Track 02](dist/visit-v3-2.mp3) |

@@ -1,10 +1,24 @@
-# The Patient Journey · Revision 4
+# The Patient Journey · Revision 4.1
 
 Willow Hospital is fictional. All figures are simulated. The numbers below match the scene IDs in the player and the audio filenames.
 
 [Media index](MEDIA.md) · [Editing in Moodle](MOODLE.md) · [Project status](PROJECT_STATE.md)
 
 The eight decisions are shown under the relevant scenes. Each choice leads forward. The narrated recap follows scene 32 and is part of Act 4.
+
+## Before Act 1 · The Patient Journey
+
+**Can you make check-in faster without increasing errors?**
+
+In this four-act project management simulation, you’ll use Lean to spot unnecessary work and test a change at Willow Hospital.
+
+- **As Alex, a patient,** notice what slows you down during check-in.
+- **As the hospital administrator,** lead a pilot, investigate errors and use the results to decide what to change.
+- **Back as Alex,** see how your decisions affect the next visit.
+
+Use fictional details only.
+
+**Start with narration** opens scene 00. The briefing is text only. The first recording begins in scene 00. Direct act links skip this briefing. In the web player, **Replay the journey** returns to the briefing and **Restart Act 1** returns to scene 00.
 
 ## Act 1 · The patient visit
 
