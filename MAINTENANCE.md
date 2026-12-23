@@ -2,7 +2,16 @@
 
 The [Version 5 guide](v5/README.md) covers layer exports, individual renders, both package variants and automated checks. The story is inherited from the frozen 4.1 export. Rebuild with `python3 v5/course.py` before testing. The web player uses the numbered MP4s in dist/motion, except scene 02 which retains its approved filename. See [the media index](MEDIA.md).
 
-## Previous release · Version 4.1
+## How the sources fit together
+
+[Restore the approved files](RECOVERY.md) before editing. Keep a clean copy of the release for comparison.
+
+- **Website** — The player reads [index.html](dist/index.html) and [act.js](dist/act.js). Keep the story embedded in the JavaScript aligned with [storyboard.json](storyboard.json). Check the briefing and recap separately. The [readable storyboard](STORYBOARD.md) includes both.
+- **Native H5P** — [course.py](v5/course.py) reads the 4.1 full export, converts its slides and packages the final clips and posters. The [native JSON snapshot](v5/native) is an exact reference extracted from the approved export. Editing the snapshot alone has no effect on the builder. For manual edits use [HVP](MOODLE.md) and export a new copy.
+- **Media** — The original recordings, approved renders and artwork are committed. New spoken lines require replacement audio. Use [meeting.h](v5/meeting.h) and [it-closed.png](v5/it-closed.png) for the team shots, [it.h](v5/it.h) for the desk and [accents.h](v5/accents.h) for gestures.
+- **Tests** — Run `python3 verify.py` for the legacy baseline and shared story data. Run `python3 v5/check.py` for both restored Version 5 packages, all routes and decoded media. The second check requires NumPy and FFmpeg.
+
+## Historical notes for the 4.1 build input
 
 ## Source map
 

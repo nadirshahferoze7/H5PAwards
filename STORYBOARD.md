@@ -8,6 +8,8 @@ The eight decisions are shown under the relevant scenes. Each choice leads forwa
 
 ## Motion direction
 
+In scene 11 the IT colleague glances toward the laptop and speaks during her line. In scene 32 she listens with a closed smile while the narrator presents the results.
+
 | Act | Narrated screens | Motion |
 | --- | --- | --- |
 | 1 · The patient visit | 00–06 · 7 | Track the change in role, animate reception and nursing, then follow the two forms. |

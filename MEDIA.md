@@ -2,6 +2,8 @@
 
 The [storyboard](STORYBOARD.md) uses the same scene numbers. The original recordings remain available for editing and reduced motion. Each MP4 carries its own narration in H5P.
 
+Scenes 11 and 32 share the [closed-mouth artwork](v5/it-closed.png) and [facial animation source](v5/meeting.h). Scene 19 uses [separate gestures](v5/it.h). See the [production guide](v5/README.md) for posters and layer exports.
+
 | Scene | Screen | Illustration | Narration | Animation |
 | --- | --- | --- | --- | --- |
 | 00 | The Patient Journey · project challenge and roles | [Hospital atrium](dist/0.jpg) | [Briefing](dist/briefing.mp3) | [Scene 00](dist/motion/0.mp4) |

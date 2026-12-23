@@ -1,6 +1,8 @@
 # The Patient Journey · Version 5
 
-[Play the four acts](https://patient-journey-v5-nursing-nf.workspace-290153.chatgpt.site/?v=5) · [Full H5P export](https://patient-journey-v5-nursing-nf.workspace-290153.chatgpt.site/downloads/Patient_Journey_4_Acts_v5.h5p) · [Content-only export](../dist/downloads/Patient_Journey_4_Acts_v5_Content_Only.h5p)
+[Restore the full H5P from GitHub offline](../RECOVERY.md)
+
+[Play the four acts](https://patient-journey-v5-nursing-nf.workspace-290153.chatgpt.site/?rev=59) · [Hosted full H5P export](https://patient-journey-v5-nursing-nf.workspace-290153.chatgpt.site/downloads/Patient_Journey_4_Acts_v5.h5p) · [Content-only export](../dist/downloads/Patient_Journey_4_Acts_v5_Content_Only.h5p)
 
 ## What moves
 
@@ -24,7 +26,7 @@ Scene 00 combines the purpose and the welcome. Run `bash v5/intro.sh` before ren
 
 ## Build from the repository root
 
-The committed clips are enough to rebuild the full export. The full archive is hosted on Sites because the GitHub connector limits individual uploads. Python 3 rebuilds both exports from the frozen 4.1 package and the new media. Run the following commands before serving the local download page.
+The committed clips are enough to rebuild the full export. The [offline restore scripts](../RECOVERY.md) reproduce the original archive directly from the saved parts. Python 3 rebuilds both exports from the frozen 4.1 package and the new media. Run the following commands before serving the local download page.
 
 ```sh
 python3 v5/course.py
