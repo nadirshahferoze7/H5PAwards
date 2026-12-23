@@ -80,6 +80,11 @@ void face(const Face&f,float t,int phase,Cue cue,bool talking){
  float blink=blinkAt(local,1.47)+blinkAt(local,4.94);
  float brow=.38f*bell((local-1.98)/.36);
  float look=0;
+ if(talking && &f==team+2){
+  brow+=2.05f*bell((t-7.69f)/.39f)+1.45f*bell((t-9.65f)/.45f);
+  look=1.66f*ramp(t,8.16f,8.43f)*ramp(t,9.44f,9.15f);
+  blink=blinkAt(t,8.92f)+blinkAt(t,10.96f);
+ }
  blink*=live;look*=live;brow*=live;
  eyes(f,f.l,blink,brow,look);
  eyes(f,f.r,blink,brow*1.11,look);
@@ -94,6 +99,7 @@ void face(const Face&f,float t,int phase,Cue cue,bool talking){
 #include "graphics.h"
 #include "acting.h"
 #include "accents.h"
+#include "it.h"
 
 int main(int argc,char**argv){
  if(argc!=4)return 1;
@@ -101,7 +107,8 @@ int main(int argc,char**argv){
  FILE*fp=fopen(argv[3],"rb");if(!fp||fread(room,sizeof(room),1,fp)!=1)return 2;
  fclose(fp);
  if(id==14||id==19||id==20)setup(id);
- if(id==11)parts.emplace_back(6,442,254,20,16,vector<V2>{{427,233},{472,233},{472,280},{427,280}});
+ if(id==19)deskSetup();
+ if(id==11)parts.emplace_back(6,442,254,20,16,vector<V2>{{388,150},{510,150},{510,280},{388,280}});
  for(int n=0;n<int(cues.size());n++){
   float t=n/24.f;Cue cue=cues[n];
   // Anticipate speech by a fraction of a frame, pausing at consonants.
@@ -120,6 +127,9 @@ int main(int argc,char**argv){
    int speaker=t<3?0:t<6.93?1:t<11.45?2:3;
    for(int k=0;k<3;k++)face(team[k],t,k+1,cue,id==11&&speaker==k);
   }
+  if(id==32){
+   float keep=live;live=1;lips(team[2],Cue{0,0,0});live=keep;
+  }
   if(id==33)for(int k=0;k<3;k++)face(winners[k],t,k,cue,false);
   for(int k=0;k<W*W;k++){
    auto q=features[k];
@@ -128,6 +138,9 @@ int main(int argc,char**argv){
    frame[k]={bytef(c.b),bytef(c.g),bytef(c.r),255};
   }
   accent(id,t,left,cue);
+  if(id==32)relaxSmile();
+  if(id==11)meetingExpression(t);
+  if(id==19)explain(t);
   graphics(id,t,cues.size()/24.f);
 #ifdef TRANSPARENT
   // Export only pixels which differ from the underlying stationary plate.
