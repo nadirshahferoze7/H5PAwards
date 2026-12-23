@@ -7,7 +7,12 @@
 #include <vector>
 
 using namespace std;
-constexpr int W=900, S=4, TW=762*S, TH=506*S;
+#ifdef DIALOGUE
+constexpr int W=600;
+#else
+constexpr int W=900;
+#endif
+constexpr int S=4, TW=762*S, TH=506*S;
 constexpr float pi=3.14159265f;
 using U=unsigned char;
 vector<U> tex(TW*TH*3);
@@ -48,9 +53,22 @@ const Key keys[]={
  {3040,.42f,.56f,.38f},{3084,.73f,-.12f,.76f},{3151,.24f,.14f,.28f},
  {3227,.54f,.55f,.35f},{3310,.18f,.12f,.6f},{3390,0,0,0},{5000,0,0,0}
 };
+#include "speech.h"
 struct Pose{
  float t,a,o,d,blink,brow,nod,yaw,roll,inspire,glance;
  Pose(int frame){
+#ifdef DIALOGUE
+  t=frame/24.f;
+  const Cue &cue=cues.at(frame);
+  a=cue.a; o=cue.o; d=cue.d;
+  blink=blinkAt(t,1.25)+blinkAt(t,4.6)+blinkAt(t,7.03)+blinkAt(t,9.85);
+  brow=1.5*bell((t-.54)/.33)+1.8*bell((t-2.42)/.39)+1.15*bell((t-5.12)/.41)+1.56*bell((t-8.2)/.35)-.6*sin(2.4*t);
+  nod=.037*bell((t-1.26)/.28)+.026*bell((t-3.1)/.21)+.04*bell((t-4.7)/.34)+.031*bell((t-7.1)/.27)+.025*bell((t-9.84)/.27);
+  yaw=.024*sin(1.41*t)+.016*sin(2.05*t);
+  roll=.023*sin(1.28*t)-.007*sin(2.55*t);
+  inspire=sin(1.64*t);
+  glance=ramp(t,1.24,1.36)*ramp(t,1.98,1.85)+ramp(t,7.02,7.17)*ramp(t,7.55,7.44);
+#else
   t=frame/30.f-.3f;
   float m=t*1000;
   int i=0;while(keys[i+1].t<m)i++;
@@ -64,6 +82,7 @@ struct Pose{
   roll=.018*bell((t-.48)/.44)-.036*ramp(t,.7,1.5)+.045*ramp(t,2.34,3.43);
   inspire=sinf(1.64*t+.06);
   glance=ramp(t,2.41,2.56)*ramp(t,2.92,2.77);
+#endif
  }
 };
 struct Pt{float x,y,z,u,v,light;};
@@ -203,7 +222,12 @@ struct Screen{
  }
 };
 int main(int argc,char**argv){
+#ifdef DIALOGUE
+ if(argc!=5)return 1;
+ readCues(argv[4]);
+#else
  if(argc!=4)return 1;
+#endif
  FILE*in=fopen(argv[1],"rb");if(!in||fread(tex.data(),1,tex.size(),in)!=tex.size())return 2;
  fclose(in);
  prepareMatte();

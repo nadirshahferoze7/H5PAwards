@@ -16,6 +16,7 @@ if [[ -n "${LAYERS_DIR:-}" ]]; then
  mkdir -p "$LAYERS_DIR"
  cp "$tmp/nurse.mkv" "$tmp/room.png" "$LAYERS_DIR/"
 fi
+if [[ "${EXPORT_ONLY:-0}" == 1 ]]; then exit 0; fi
 mv "$tmp/render.mp4" dist/nursing-station.mp4
 mv "$tmp/poster.jpg" dist/nursing-poster.jpg
 # Reusable foreground with transparency and synchronized sound.

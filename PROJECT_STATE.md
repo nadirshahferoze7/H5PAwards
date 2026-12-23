@@ -1,6 +1,15 @@
-# Project status · Version 4.1
+# Project status · Version 5
 
-**The Patient Journey** is a four-act learning scenario with eight decisions, two fictional contact forms, a Lean quiz and a guided investigation. The approved ending uses the project team illustration and a 39-second recording. The [storyboard](STORYBOARD.md) contains the closing transcript.
+[Play Version 5](https://patient-journey-v5-nursing-nf.workspace-290153.chatgpt.site/?v=5) · [Full H5P](https://patient-journey-v5-nursing-nf.workspace-290153.chatgpt.site/downloads/Patient_Journey_4_Acts_v5.h5p) · [Content-only H5P](dist/downloads/Patient_Journey_4_Acts_v5_Content_Only.h5p)
+
+## 23 December 2026
+
+All four acts are animated. The web player and H5P use identical MP4s. The previous 4.1 exports and the nurse excerpt remain available.
+
+- A local H5P core player ran the full-length path, including the eight feedback choices. Arbitrary fictional fields, 2/2 quiz scoring, video changes, the recap, Finish and the stationary completion screen were checked. Two poster poses and a Kaizen prompt were refined before final export.
+- Both final archives passed integrity checks, media checks, comparisons against the original dialogue, native content and all 576 forward paths. Each decoded narration matched its source. Motion and a stationary background region were checked on every clip.
+- The Sites preview played the opening, accepted the reception form, advanced to the nurse and restarted Act 1 with the matching audio.
+- Moodle HVP import, editing and completion reporting still need verification on the target installation.
 
 ## Version 4.1 · 22 December 2026
 
@@ -17,7 +26,7 @@
 
 The faster pilot missed the accuracy target. The team assigned confirmation to reception, updated only changed details and kept the identity check. The final process met both targets.
 
-## Verification record
+## Earlier verification record · 4.1
 
 - Both H5P variants contain the same scenario content. The full package includes library files.
 - The route checks cover all 576 combinations of the eight branching decisions. All reach the narrated recap and Finish. This count excludes voluntary replay, quiz retries and form values.

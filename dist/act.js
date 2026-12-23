@@ -560,7 +560,7 @@ const {s:scenes,starts,heads,facts,speakers,completion,recap,closing,opening}={
   }
 }
 const main=document.querySelector('main'),track=document.querySelector('audio'),film=document.querySelector('#nurse'),voice=document.querySelector('#voice')
-let audio=track
+let audio=track, original=''
 function sound(){
  const motion=main.querySelector('.motion')
  if(motion){
@@ -582,17 +582,33 @@ for(const media of [track,film]){
 }
 function resetMedia(){
  audio.pause()
- if(audio===track){track.removeAttribute('src');track.load()}
- else film.currentTime=0
  audio=track
- document.body.classList.remove('nurse')
+ document.body.prepend(film)
+ for(const player of [track,film]){
+  player.removeAttribute('src')
+  player.load()
+ }
+ document.body.classList.remove('nurse','cinema')
+ film.classList.remove('team')
  voice.hidden=false
 }
+function selectClip(i){
+ original=i===33?closing.audio:'visit-v3-'+i+'.mp3'
+ film.poster=i===2?'nursing-poster.jpg?v=layers1':'motion/'+i+'.jpg'
+ film.preload='none'
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)track.src=original
+ else{
+  audio=film
+  film.src=i===2?'nursing-station.mp4?v=layers1':'motion/'+i+'.mp4'
+ }
+}
 film.onerror=()=>{
- if(audio!==film)return
+ if(audio!==film||!film.error)return
+ const start=film.currentTime
  film.pause()
  audio=track
- track.src='visit-v3-2.mp3'
+ track.src=original
+ track.currentTime=Math.max(0,start)
  sound()
 }
 function focusScreen(){main.focus({preventScroll:true});window.scrollTo(0,0)}
@@ -615,10 +631,12 @@ function go(i,auto=true){
  document.body.classList.toggle('complete',i===-1)
  footer.hidden=i===-1
  if(i===-1){
-  audio.src=closing.audio
+  selectClip(33)
   document.querySelector('#photo').style.backgroundImage='none'
   main.className='recap'
   main.innerHTML='<div class="copy"><small>ALL FOUR ACTS COMPLETE &nbsp; / &nbsp; WILLOW HOSPITAL</small><h1>Journey complete</h1><p>'+completion+'</p><h2>Project management in practice</h2><dl>'+recap.map(([concept,lesson])=>'<div><dt>'+concept+'</dt><dd>'+lesson+'</dd></div>').join('')+'</dl><div class="end-actions"><button type="button" class="replay">Replay the journey</button><details><summary>Narration transcript</summary>'+closing.transcript.map(t=>'<p>'+t+'</p>').join('')+'</details></div></div><img class="team" src="'+closing.art+'" alt="'+closing.alt+'">'
+  film.classList.add('team')
+  main.querySelector('img.team').replaceWith(film)
   main.querySelector('.replay').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);showBrief()}
   focusScreen()
   sound()
@@ -627,14 +645,10 @@ function go(i,auto=true){
  }
  const [pic,h,t,c]=scenes[i]
  document.querySelector('#photo').style.backgroundImage='url('+pic+'.jpg)'
- if(i===2){
-  document.body.classList.add('nurse')
-  voice.hidden=true
-  if(!film.error&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   audio=film
-   if(!film.hasAttribute('src'))film.src='nursing-station.mp4?v=layers1'
-  }else track.src='visit-v3-2.mp3'
- }else audio.src='visit-v3-'+i+'.mp3'
+ document.body.classList.add(i===2?'nurse':'cinema')
+ voice.hidden=i===2
+ selectClip(i)
+ document.querySelector('header').after(film)
  sound()
  const act=starts.filter(n=>n<=i).length
  restart.querySelector('span').textContent='Restart Act '+act

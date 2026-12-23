@@ -1,34 +1,55 @@
-# The Patient Journey · Version 5 motion study
+# The Patient Journey · Version 5
 
-At the nursing station, Alex is asked for the same details a second time. The nurse greets Alex, pauses, then explains what the nursing team needs. Watch for the blink during the pause and the change in expression as the nurse waits for an answer.
+[Play the four acts](https://patient-journey-v5-nursing-nf.workspace-290153.chatgpt.site/?v=5) · [Full H5P export](https://patient-journey-v5-nursing-nf.workspace-290153.chatgpt.site/downloads/Patient_Journey_4_Acts_v5.h5p) · [Content-only export](../dist/downloads/Patient_Journey_4_Acts_v5_Content_Only.h5p)
 
-- [Nursing_Station_v5.h5p](../dist/downloads/Nursing_Station_v5.h5p) includes the H5P libraries and a short Act 1 excerpt. Choose **Meet the nurse**. Use the video controls if autoplay is blocked.
-- [nursing-station.mp4](../dist/nursing-station.mp4) is the 4.5-second shot with sound. Only the first nurse line in scene 02 is animated.
-- To try it in the full web player, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist` from the repository root. Open [the nursing station](http://127.0.0.1:8000/#nurse) and select **Play scene**. The web player uses the original audio and a still when reduced motion is requested.
+## What moves
 
-## Separate layers
+All 34 narrated scenes have a single non-looping video. Learners encounter 26 to 34 of these depending on their decisions. The briefing, decision dialogs and built-in completion page use native H5P elements. The six-concept recap is the last animated slide. **Finish** leads to the completion page. Only **Replay the journey** starts a new attempt.
 
-- [station.png](station.png) is a clean illustration of the room. The camera, lights and background stay fixed throughout the shot. There are no drifting particles.
-- [nurse.webm](nurse.webm) contains the animated nurse and synchronized voice. Open it in a player or editor with VP9 alpha support to see the transparency. Some players display a black background.
-- Both layers use the same square framing. Scale the room to 900 × 900 and put the nurse over it at the origin. The web player and H5P use a single precomposed MP4 for consistent playback. To change the room, replace the square PNG and rebuild.
-- Run `LAYERS_DIR=/tmp/nursing-layers bash v5/render.sh` to keep the lossless transparent foreground (`nurse.mkv`, FFV1 BGRA, silent) and the matching 900 × 900 background (`room.png`) for editing.
+| Scenes | Motion and source |
+| --- | --- |
+| 02, 03, 04, 18, 25, 31 | The nurse moves on a masked relief mesh over [a fixed nursing station](station.png). The original [scene 02 foreground](nurse.webm) includes the voice and VP9 transparency. |
+| 01, 14, 17, 19, 20, 26 | Local facial layers animate the receptionist, director, IT colleague and returning patient. The room and the rest of the portrait remain stationary. |
+| 11 | The active speaker changes from reception to nursing to IT. The narrator asks the final question. |
+| 07, 14, 32 | Bars for check-in time, errors and satisfaction accompany the native comparison tables. |
+| 23, 27, 29, 30 | Five Whys, the four PDCA steps and the address comparison each have a timed visual cue. |
+| 33 | The team blinks and a soft light moves around the award. |
+| Other narrated screens | A moving marker connects the roles, steps or handoffs mentioned in the narration. |
 
-## What stays editable
+The camera is fixed. [perform.cpp](perform.cpp) uses hand-timed mouth poses for the first nursing line. For later dialogue [motion.py](motion.py) estimates mouth opening and rounding from speech energy in different frequency bands. This approximates syllables. [animate.cpp](animate.cpp) isolates the eyes, eyebrows and mouth. [graphics.h](graphics.h) draws the diagrams and award highlight. Graphics and speech are composited into MP4 for cross-player compatibility. Each character or chart can be revised in source. In Moodle, replace the corresponding Video element. Keep the text, fields, answers and choices editable as H5P elements.
 
-The H5P excerpt contains five Course Presentation nodes and one branching question. The dialogue beside the video, responses, fictional text fields and Lean quiz are native H5P elements. The nurse’s first line uses a single H5P Video element with audio in its MP4. The expression and movement are rendered into that clip. Replacing the video in Course Presentation updates the performance. Leave the separate narration off for that slide to avoid doubling the voice.
+## Build from the repository root
 
-Answer directly to reach the nursing form, or ask why to hear the explanation first. Both routes lead through the form, quiz and explanation of overprocessing. Finish ends the excerpt. The web player continues through the four acts. The two original 4.1 exports remain unchanged.
-
-## Rebuild with free tools
-
-Use Bash, a C++17 compiler with OpenMP, FFmpeg with libx264, libvpx and libopus, and Python 3. From the repository root run the following commands.
+The committed clips are enough to rebuild the full export. The full archive is hosted on Sites because the GitHub connector limits individual uploads. Python 3 rebuilds both exports from the frozen 4.1 package and the new media. Run the following commands before serving the local download page.
 
 ```sh
-bash v5/render.sh
-python3 v5/package.py
+python3 v5/course.py
 python3 verify.py
+python3 v5/check.py
+sha256sum -c v5/exports.sha256
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-The renderer uses [the original illustration](../dist/2.jpg) as a texture on a shallow 3D surface, with a neck pivot, articulated jaw, and eyelid and mouth shading. The [outline](silhouette.h) isolates the nurse before projection. FFmpeg overlays this moving layer on the same still image for all 135 frames. The cue table in [perform.cpp](perform.cpp) is hand-timed to [the nurse recording](../dist/visit-v3-2.mp3). Times are in milliseconds relative to the original voice track. The render adds 300 ms before the audio. Changes to the line require retiming. The result is 900 × 900 pixels at 30 frames per second. No paid service or external media URL is needed.
+Open [the local player](http://127.0.0.1:8000/). The player supports #act1 to #act4, #nurse and #ending. It uses still posters and the original MP3s for devices requesting reduced motion. The H5P player uses the controls on the embedded video. Browser policies can require manual playback.
 
-The package script extracts scenes 02–06 from the full 4.1 export. It checks the media references, single narration source on the first slide, archive integrity and both routes to Finish. The repository verifier separately checks the original 4.1 packages and shared story data. Use a Moodle practice activity to confirm the local H5P library versions, playback, editor and reporting before a wider rollout.
+The full check requires NumPy and FFmpeg. It decodes every video, compares the voice to the original MP3, samples a stationary part of the background and checks for motion. Both exports must match on every content file. The route checker compares all paths to the baseline, including the six learning points and the final stop. Use `python3 v5/check.py --fast` to skip media decoding. Archive checksums apply to the supplied release. Recompression with different library versions can change file hashes.
+
+## Change an animation
+
+Free build tools include Bash, Python 3, NumPy, C++17 with OpenMP, Cairo 2, DejaVu Sans and FFmpeg with libx264, libvpx and libopus. The scripts use Linux, little-endian pixels and the Cairo runtime library. No external rendering or voice API is needed.
+
+```sh
+# Regenerate the approved nurse introduction only.
+bash v5/render.sh
+# Regenerate the other 33 scenes, or pass selected IDs such as 11 14 24.
+python3 v5/motion.py
+# Export a lossless static PNG and the separate transparent motion pass for scene 11.
+bash v5/layers.sh 11 /tmp/willow
+# Repackage and test after any edit.
+python3 v5/course.py
+python3 v5/check.py
+```
+
+Use scene numbers 0–33 without leading zeros for the layer export. The MKV contains silent FFV1 video with straight alpha. Place it over the same-sized PNG with no translation or scale. The nurse has a full cutout, while fixed portraits use localized facial overlays on the original still. Use the original MP3 for sound. Scene 02 has 300 ms of lead-in and runs at 30 fps. Other shots start at zero and run at 24 fps. If the meeting audio changes, retime the handoffs in both C++ sources. New artwork needs new facial landmarks.
+
+The original [nursing excerpt](../dist/downloads/Nursing_Station_v5.h5p) and its builder [package.py](package.py) are retained for comparison. Use [course.py](course.py) for the complete course.

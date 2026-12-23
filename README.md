@@ -1,8 +1,12 @@
 # The Patient Journey
 
-**Version 5 · Nursing station proof of concept**
+## Version 5 · Four animated acts
 
-Try the [H5P excerpt](dist/downloads/Nursing_Station_v5.h5p) or [watch the nurse](dist/nursing-station.mp4). This branch adds one animated exchange to scene 02. The [animation notes](v5/README.md) explain how to preview the scene, change the timing and rebuild it with free tools. The full four-act exports below are the stable 4.1 release.
+[Play Version 5](https://patient-journey-v5-nursing-nf.workspace-290153.chatgpt.site/?v=5) · [Full H5P](https://patient-journey-v5-nursing-nf.workspace-290153.chatgpt.site/downloads/Patient_Journey_4_Acts_v5.h5p) · [Content-only H5P](dist/downloads/Patient_Journey_4_Acts_v5_Content_Only.h5p)
+
+All 34 narrated scenes use a fixed background with facial animation, moving diagrams or an award highlight. The original script, eight decisions, two forms, Lean question and six-part recap are preserved. All 576 routes reach Finish.
+
+The full export is on the private Version 5 site. To recreate it locally run `python3 v5/course.py`. See the [animation and export guide](v5/README.md), [storyboard](STORYBOARD.md), [Moodle instructions](MOODLE.md) and [verification record](PROJECT_STATE.md).
 
 ## Version 4.1 · Four acts · Willow Hospital
 

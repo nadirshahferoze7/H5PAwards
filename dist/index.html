@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>The Patient Journey | Four acts</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>The Patient Journey | Willow Hospital · Version 5</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#09232f;color:white;font:17px/1.45 Arial,sans-serif}#photo{position:fixed;inset:0;background:center/cover;z-index:-1}#photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#041e2dfc,#052333ed 29%,#062333ad 49%,transparent 82%),linear-gradient(#041a2c99,transparent 24%,transparent 65%,#041b2bf5)}
 article{min-height:100svh;display:flex;flex-direction:column;padding:4vh 6vw}header,nav,button,.line{display:flex;align-items:center;gap:12px}header{justify-content:space-between;font-weight:bold;font-size:20px}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.brand svg{width:35px;height:35px;color:#88f0d5}button,input{font:inherit}button{cursor:pointer;color:white;background:#082533a6;border:1px solid #ffffff70;border-radius:12px;padding:13px 19px;text-align:left}nav button{border-radius:32px;font-size:14px;padding:10px 15px}button:hover,label:has(input):hover{background:#244957}button:focus-visible,input:focus-visible{outline:3px solid gold;outline-offset:3px}main{margin:auto 0;width:min(500px,48%);padding:5vh 0;outline:none}h1{font:normal clamp(40px,4vw,70px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:16px 0}.intro{font-size:clamp(68px,7.8vw,134px)}small{color:#95f3df;letter-spacing:.15em;font-weight:bold;font-size:13px}p{font-size:clamp(17px,1.35vw,22px);max-width:440px}strong{color:#99f1dc}.primary{background:#91f1d9;color:#082c35;font-weight:bold;border:none;border-radius:32px;padding:16px 30px;margin-top:24px}.primary:hover{background:#c4fff4}.choices,label{display:grid;gap:9px}.choices button,label:has(input[type=checkbox]){background:#082838d9;border:1px solid #ffffff60;padding:12px 16px;border-radius:10px}.choices button:hover{border-color:#91f1d9;background:#175158}footer{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;font-size:14px}footer div{border-top:3px solid #ffffff65;padding-top:12px;text-shadow:0 1px 5px black}footer .on{border-color:#90f3d9;color:#a2ffe5;font-weight:bold}aside{background:#ecfaf7;color:#143040;padding:14px 18px;border-radius:10px;margin:12px 0}label{font-size:16px;margin:7px 0;gap:4px}input{padding:8px;border:0;border-radius:6px;min-width:0}label:has(input[type=checkbox]){display:flex;gap:12px;align-items:center}input[type=checkbox]{width:20px;height:20px;accent-color:#80ebce}#msg{color:#ffe398;margin-top:10px}
@@ -73,6 +73,35 @@ main.brief{width:min(55%,670px);padding:4vh 0}
  .nurse .choices button{font-size:16px;padding:11px 14px}
 }
 @media(prefers-reduced-motion:reduce){.motion.playing i{animation:none}}
+
+.cinema #photo{display:none}
+.cinema{background:#061f2d}
+.cinema #nurse{display:block;position:fixed;z-index:-1;top:50%;transform:translateY(-50%);right:0;width:min(52vw,110svh);height:auto;mask-image:linear-gradient(90deg,transparent,#000 16%),linear-gradient(0deg,transparent,#000 13%,#000 88%,transparent);mask-composite:intersect}
+.cinema main:not(.brief){width:min(46vw,740px);padding:3vh 0}
+.cinema main h1{font-size:clamp(38px,4.5vw,76px)}
+.cinema main.report h1,.cinema main.office h1{font-size:clamp(33px,3.6vw,54px)}
+.cinema .office section{grid-template-columns:1fr;gap:10px}
+.cinema .office section>div{padding:15px}
+.cinema .office .mail{font-size:16px}
+.cinema .office .mail h2{font-size:21px;margin:.3em 0}
+.cinema .office .stats dl{margin:.5em 0}
+.complete #nurse.team{display:block}
+@media(max-width:860px){
+ .cinema article{padding:20px 5vw}
+ .cinema header{font-size:15px} .cinema .brand{font-size:15px;gap:5px}
+ .cinema nav{gap:6px} .cinema nav button{font-size:14px;padding:10px}
+ .cinema #nurse{position:relative;z-index:0;display:block;top:auto;transform:none;width:min(100%,50svh);margin:8px auto -2vh;mask-image:linear-gradient(0deg,transparent,#000 14%,#000 95%,transparent);border-radius:14px}
+ .cinema main:not(.brief){width:100%;padding:12px 0 24px}
+ .cinema main h1{font-size:clamp(35px,7vw,56px);margin:10px 0}
+ .cinema main p{font-size:18px;margin:14px 0}
+ .cinema main>small{font-size:12px;letter-spacing:.06em}
+}
+@media(max-width:520px){
+ .cinema header{align-items:flex-start;flex-wrap:nowrap;gap:5px}
+ .cinema nav{flex-direction:column;align-items:stretch;flex-shrink:0}
+ .cinema nav button{padding:6px 9px;font-size:13px}
+ .cinema .brand{margin-top:6px;line-height:1.15}
+}
 </style>
 <div id=photo></div><video id="nurse" playsinline preload="none" poster="nursing-poster.jpg?v=layers1" aria-hidden="true"></video><article><header><div class="brand line"><svg viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M12 1h8v11h11v8H20v11h-8V20H1v-8h11z"/></svg>Willow Hospital</div><nav><button id=voice aria-label="Play narration"></button><button id="restart"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg><span>Restart Act 1</span></button></nav></header>
-<main tabindex="-1"></main><footer></footer></article><audio></audio><script src="act.js?v=motion5layers"></script></html>
+<main tabindex="-1"></main><footer></footer></article><audio></audio><script src="act.js?v=all5c"></script></html>

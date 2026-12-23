@@ -54,8 +54,8 @@ void prepareMatte(){
  }
 }
 float alphaAt(float u,float v){
- constexpr float scale=W/336.f;
- float x=Pad+W*.5f+(u-593.6f)*scale,y=Pad+W*.5f+(v-166.f)*scale;
+ constexpr float scale=900/336.f;
+ float x=Pad+450.f+(u-593.6f)*scale,y=Pad+450.f+(v-166.f)*scale;
  int i=int(x),j=int(y);
  if(i<0||j<0||i>=MW-1||j>=MW-1)return 0;
  float dx=x-i,dy=y-j;

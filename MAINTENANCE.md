@@ -1,4 +1,8 @@
-# Maintaining The Patient Journey · Version 4.1
+# Maintaining The Patient Journey · Version 5
+
+The [Version 5 guide](v5/README.md) covers layer exports, individual renders, both package variants and automated checks. The story is inherited from the frozen 4.1 export. Rebuild with `python3 v5/course.py` before testing. The web player uses the numbered MP4s in dist/motion, except scene 02 which retains its approved filename. See [the media index](MEDIA.md).
+
+## Previous release · Version 4.1
 
 ## Source map
 

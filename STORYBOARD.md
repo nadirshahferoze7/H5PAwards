@@ -1,10 +1,21 @@
-# The Patient Journey · Revision 4.1
+# The Patient Journey · Version 5
 
 Willow Hospital is fictional. All figures are simulated. The numbers below match the scene IDs in the player and the audio filenames.
 
 [Media index](MEDIA.md) · [Editing in Moodle](MOODLE.md) · [Project status](PROJECT_STATE.md)
 
 The eight decisions are shown under the relevant scenes. Each choice leads forward. The narrated recap follows scene 32 and is part of Act 4.
+
+## Motion direction
+
+| Act | Narrated screens | Motion |
+| --- | --- | --- |
+| 1 · The patient visit | 00–06 · 7 | Track the change in role, animate reception and nursing, then follow the two forms. |
+| 2 · Plan the pilot | 07–13 · 7 | Show the baseline, four-week plan, speakers and record handoff. |
+| 3 · Investigate the results | 14–23 · 10 | Compare pilot figures, observe the interviews, then trace five questions. |
+| 4 · Improve and return | 24–33 · 10 | Test a change, follow PDCA, compare addresses and results, then highlight the award. |
+
+Keep the room still. Use one synchronized clip per narrated screen. The slide count includes optional feedback routes. The recap is scene 33. The native briefing, eight decision dialogs and completion page are separate. See the [media index](MEDIA.md) for each clip.
 
 ## Before Act 1 · The Patient Journey
 
