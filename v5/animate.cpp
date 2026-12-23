@@ -107,6 +107,7 @@ void face(const Face&f,float t,int phase,Cue cue,bool talking){
 #include "acting.h"
 #include "accents.h"
 #include "it.h"
+#include "meeting.h"
 
 int main(int argc,char**argv){
  if(argc!=4)return 1;
@@ -146,7 +147,7 @@ int main(int argc,char**argv){
   if(id==11){
    meetingGaze(t);
    float speaking=beat(t,7.12f,7.24f,10.85f,10.99f);
-   relaxSmile(true,speaking*cue.a,clamp(cue.o,0.f,1.f));
+   meetingLips(speaking*cue.a,clamp(cue.o,0.f,1.f));
   }
   if(id==19)explain(t);
   graphics(id,t,cues.size()/24.f);
