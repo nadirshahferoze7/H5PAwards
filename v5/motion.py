@@ -40,7 +40,7 @@ def render(i):
   cmd=[tmp/'animate',str(i),tmp/'cue',tmp/'bg']
   args+=['-i',file,'-map','0:v','-map','1:a']
  with sp.Popen(cmd,stdout=sp.PIPE) as p:
-  sp.run(ff+args+['-af','apad','-t',str(len(cues)/24),'-c:v','libx264','-crf','22','-preset','veryfast','-pix_fmt','yuv420p','-g','480','-sc_threshold','0','-threads','3','-c:a','aac','-ar','48000','-b:a','80k','-movflags','+faststart',str(tmp/'clip.mp4')],stdin=p.stdout,check=True)
+  sp.run(ff+args+['-af','apad','-t',str(len(cues)/24),'-c:v','libx264','-crf','18' if i in (1,11,14,17,19,20,26) else '22','-preset','veryfast','-pix_fmt','yuv420p','-g','480','-sc_threshold','0','-threads','3','-c:a','aac','-ar','48000','-b:a','80k','-movflags','+faststart',str(tmp/'clip.mp4')],stdin=p.stdout,check=True)
   if p.wait():raise RuntimeError('render failed')
  run(*ff,'-i',tmp/'clip.mp4','-frames:v','1','-q:v',3,folder/f'{i}.jpg')
  (tmp/'clip.mp4').replace(out)

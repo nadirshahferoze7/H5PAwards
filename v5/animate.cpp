@@ -74,60 +74,30 @@ void eyes(const Face&f,Eye e,float shut,float brow,float glance){
  }
 }
 float live;
-void lips(const Face&f,Cue cue){
- auto [x,y,w,k,c,rest]=f.m;
- float s=f.scale;
- // A shallow hinged jaw, two lip rims and a shaded tooth ridge. The original
- // smile is retained at rest on the portrait and compressed during pauses.
- float scale=w/30;
- float open=cue.a*.82f;
- for(int j=(y-1.2*w)*s;j<(y+1.18*w)*s;++j)
- for(int i=(x-1.44*w-f.crop)*s;i<(x+1.44*w-f.crop)*s;++i){
-  float h=(i/s+f.crop-x)/w;
-  float band=ramp(abs(h),1.41,.73)*ramp(abs(j/s-y-k*h),w*.96,w*.39);
-  if(band<=0)continue;
-  float H=h*(1+.113*cue.o*band),span=max(0.f,1-H*H);
-  float seam=y+k*H-c*H*H;
-  float X=(x+w*H-f.crop)*s,Y=j/s;
-  float rise=1.52*open*scale*span;
-  float gape=(scale*10.3*open+.26*rest)*powf(max(0.f,1-H*H*(1+.37f*max(0.f,cue.o))),1.12);
-  float a=seam-rise,b=a+gape;
-  float delta=Y<a?Y-a:Y-b;
-  float hinge=.051*open,depth=scale*37*sqrtf(span);
-  float angle=hinge*ramp(delta,0,9*scale)*ramp(delta,17*scale,4*scale);
-  float drop=Y<a?0:sin(angle)*depth;
-  float dy=Y<a?rise:rise-gape+rest*span;
-  float v=Y+dy*ramp(abs(delta),w*.52,w*.08)-drop;
-  Color col=tex(X,s*v);
-  if(Y>=a&&Y<=b&&gape>0){
-   float t=(Y-a)/gape;
-   float enamel=ramp(t,.26+.21*cue.d,.12+.19*cue.d)*ramp(gape,.72,3.4*scale);
-   Color inner=mix({54,14,14},{130,48,42},.6*bell((t-.96)/.24));
-   inner=mix(inner,{228,187,147},enamel*(.21+.48*span)*ramp(gape,1.7,4.8));
-   col=mix(tex(X,seam*s),inner,ramp(gape,0,scale*1.3)*ramp(Y,a-.24,a+.48)*ramp(Y,b+.25,b-.43));
-  }
-  paint(i,j,col,band*live);
- }
-}
+#include "dialogue.h"
 void face(const Face&f,float t,int phase,Cue cue,bool talking){
  float local=fmod(t+.69*phase,6.96);
  float blink=blinkAt(local,1.47)+blinkAt(local,4.94);
- float brow=.52*sin(2.42*local)+.64*bell((local-1.98)/.28)+cue.a*.23;
- float look=ramp(local,1.42,1.59)*ramp(local,2.46,2.29);
+ float brow=.38f*bell((local-1.98)/.36);
+ float look=0;
  blink*=live;look*=live;brow*=live;
  eyes(f,f.l,blink,brow,look);
  eyes(f,f.r,blink,brow*1.11,look);
  if(talking&&live>0)lips(f,cue);
 }
 #include "graphics.h"
-#include "acting.h"
+
 int main(int argc,char**argv){
  if(argc!=4)return 1;
  int id=atoi(argv[1]);readCues(argv[2]);
  FILE*fp=fopen(argv[3],"rb");if(!fp||fread(room,sizeof(room),1,fp)!=1)return 2;
- fclose(fp);setup(id);
+ fclose(fp);
  for(int n=0;n<int(cues.size());n++){
   float t=n/24.f;Cue cue=cues[n];
+  // Anticipate speech by a fraction of a frame, pausing at consonants.
+  auto prev=cues[max(n-1,0)],next=cues[min(n+1,int(cues.size()-1))];
+  cue.a=.97f*ramp(.14f*prev.a+.55f*cue.a+.31f*next.a,.06f,1.05f);
+  cue.o=.25f*prev.o+.42f*cue.o+.33f*next.o;
   float left=(cues.size()-1-n)/24.f;
   live=ramp(t,0,.12)*ramp(left,.43,.78);
 
@@ -146,11 +116,6 @@ int main(int argc,char**argv){
    if(!q.a){frame[k]=room[k];continue;}
    Color c=mix(color(room[k]),color(q),q.a/255.f);
    frame[k]={bytef(c.b),bytef(c.g),bytef(c.r),255};
-  }
-  if(!parts.empty()){
-   memcpy(sourceFrame,frame,sizeof(frame));
-   float power=ramp(t,.02,.55)*ramp(left,.43,1.16);
-   for(auto &part:parts)part.draw(t,power,id);
   }
   graphics(id,t,cues.size()/24.f);
 #ifdef TRANSPARENT

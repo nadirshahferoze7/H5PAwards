@@ -9,7 +9,7 @@ All 34 narrated scenes have a single non-looping video. Learners encounter 26 to
 | Scenes | Motion and source |
 | --- | --- |
 | 02, 03, 04, 18, 25, 31 | The nurse moves on a masked relief mesh over [a fixed nursing station](station.png). The original [scene 02 foreground](nurse.webm) includes the voice and VP9 transparency. |
-| 01, 14, 17, 19, 20, 26 | Local facial layers animate the receptionist, director, IT colleague and returning patient. The [gesture mesh](acting.h) adds small shifts in posture and hand gestures to the director, IT colleague and patient. Movement eases back to a relaxed pose before playback stops. |
+| 01, 14, 17, 19, 20, 26 | Local facial layers animate the receptionist, director, IT colleague and returning patient. The [mouth contours](dialogue.h) follow the painted lip edges. Hands, hair, shoulders and room stay fixed. The previous gesture mesh is disabled. Movement eases back to a relaxed pose before playback stops. |
 | 11 | The active speaker changes from reception to nursing to IT. The narrator asks the final question. |
 | 07, 14, 32 | Bars for check-in time, errors and satisfaction accompany the native comparison tables. |
 | 23, 27, 29, 30 | Five Whys, the four PDCA steps and the address comparison each have a timed visual cue. |
