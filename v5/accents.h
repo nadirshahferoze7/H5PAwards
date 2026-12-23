@@ -9,14 +9,17 @@ void accent(int id,float t,float left,Cue cue){
   return;
  }
  bool patient=id==20,group=id==11;
- float straighten=patient?ramp(t,3.26f,4.37f):0;
+ // A soft lift before the next phrase, with a small settling movement.
+ float rise=ramp(t,3.03f,4.32f);
+ float straighten=patient?rise*rise*(3-2*rise):0;
+ float settle=patient?ramp(t,4.28f,4.99f):0;
  float nod=id==19?ramp(t,2.73f,3.14f)*ramp(t,3.82f,3.14f):0;
  float emphasis=id==19?ramp(t,6.98f,7.78f)*ramp(t,9.92f,8.68f):0;
  float jaw=group?cue.a*ramp(t,6.95,7.17)*ramp(t,11.3,10.95):cue.a;
  if(nod+straighten+emphasis+jaw==0)return;
  float px=patient?365:356,py=patient?279:275;
- float roll=.034f*straighten+.013f*emphasis;
- float pitch=.048f*nod-.016f*emphasis;
+ float roll=.022f*straighten+.013f*emphasis;
+ float pitch=.048f*nod-.021f*emphasis-.022f*straighten+.006f*settle;
  auto point=[&](float x,float y){
   if(group){
    float hinge=ramp(x,435,441)*ramp(x,460,450)*ramp(y,243,252)*ramp(y,273,261);
@@ -29,8 +32,8 @@ void accent(int id,float t,float left,Cue cue){
   float u=X*cosf(rotation)-Y*sinf(rotation);
   float v=Y*cosf(rotation)+X*sinf(rotation);
   float hinge=jaw*bell((X+12)/43)*ramp(Y,-11,21)*ramp(Y,78,41);
-  float lift=straighten*ramp(Y,108,20)*3.8f;
-  return Vertex{px+u+w*(straighten*1.9f+hinge*.55f),py+v+w*(depth*sinf(pitch)-lift+1.6f*hinge),x,y};
+  float lift=(4.9f*straighten-.95f*settle)*ramp(Y,90,28);
+  return Vertex{px+u+w*(straighten*.56f+hinge*.55f),py+v+w*(depth*sinf(pitch)-lift+1.6f*hinge),x,y};
  };
  auto &p=parts[0];
  int inc=group?2:4;

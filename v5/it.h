@@ -48,20 +48,27 @@ float beat(float t,float a,float b,float c,float d){return ramp(t,a,b)*ramp(t,d,
 void explain(float t){
  // The open palm leads the first sentence. The other hand answers on
  // "duplicate typing". Both lower after the final question of responsibility.
- float one=beat(t,.25,.94,1.24,2.7),two=beat(t,3.87,4.72,5.25,6.55);
- float three=beat(t,7.44,8.10,8.43,9.57);
- float rest=ramp(t,9.35,10.2);
+ float one=beat(t,.31,1.04,1.18,2.81),two=beat(t,4.23,5.13,5.49,6.81);
+ float three=beat(t,7.31,8.17,8.52,9.87);
+ float rest=ramp(t,9.07,10.31);
+ float follow=beat(t,.72,1.43,1.53,2.97)+.65f*beat(t,7.76,8.66,8.78,9.73);
  for(auto &p:parts)if(p.kind>=7){
   bool near=p.kind==7;
-  float turn=near?-.084f*one+.04f*two-.059f*three+.028f*rest:
-    .043f*one+.084f*two+.052f*three-.035f*rest;
-  float lift=near?6*one-3*two+5*three-7*rest:2*two+three-3*rest;
+  float turn=near?-.077f*one+.021f*two-.09f*three+.019f*rest:
+    .063f*follow+.096f*two-.037f*rest;
+  float lift=near?8*one-4*two+6*three-8*rest:2*two+follow-4*rest;
   if(!turn&&!lift)continue;
   auto joint=[&](float x,float y){
    float w=near?ramp(y,547,478):ramp(x,423,349);
    float X=x-p.cx,Y=y-p.cy,A=turn*w;
    float Z=14*w*sqrtf(max(0.f,1-sq(X/p.rx)-sq(Y/p.ry)));
-   return Vertex{p.cx+X*cosf(A)-Y*sinf(A)+Z*sinf(A),p.cy+X*sinf(A)+Y*cosf(A)-w*lift,x,y};
+   // Thumb and fingertips flex with a small delay behind the wrist.
+   float thumb=near?ramp(y,453,410):ramp(y,488,450);
+   float fingers=near?ramp(x,216,159)*ramp(y,443,466)*ramp(y,524,483):ramp(x,354,267);
+   float flex=near?(follow-one*.67f+.75f*two-.68f*three+rest):(.73f*one-two+.59f*three+rest);
+   float bend=flex*(thumb*3.3f-fingers*2.6f);
+   return Vertex{p.cx+X*cosf(A)-Y*sinf(A)+Z*sinf(A)+bend*w,
+                 p.cy+X*sinf(A)+Y*cosf(A)-w*lift+w*flex*fingers*2.4f,x,y};
   };
   for(int y=p.a;y<=p.b;y++)for(int x=p.l;x<=p.r;x++){
    int q=y*W+x;if(!p.matte[q])continue;
@@ -92,16 +99,27 @@ void meetingExpression(float t){
   triangle(a,b,c,parts[0]);triangle(a,c,d,parts[0]);
  }
 }
-// Ease the corners down for the closed, listening expression on results.
+
+// A single closed lip seam fitted to the angle of the jaw, without enamel.
+// Sample the painted lip surfaces above and below the original smile.
 void relaxSmile(){
- memcpy(sourceFrame,frame,sizeof(frame));
- for(int y=223;y<258;y++)for(int x=425;x<464;x++){
-  float u=(x-441)/12.f;
-  float delta=y-242+5*u;
-  float w=ramp(abs(delta),10,3)*ramp(abs(u),1.66,1.03);
-  float d=w*(min(1.f,u*u)*2.55f+.55f*u-.73f);
-  float v=y-d;int j=int(v);
-  Color c=mix(color(sourceFrame[j*W+x]),color(sourceFrame[(j+1)*W+x]),v-j);
-  frame[y*W+x]={bytef(c.b),bytef(c.g),bytef(c.r),255};
+ for(int y=224;y<260;y++)for(int x=423;x<461;x++){
+  float u=(x-441.f)/12.f;
+  float seam=243.15f-4.5f*u-.93f*u*u-.26f*bell((u+.12f)/.19f);
+  float dy=y-seam;
+  float mask=ramp(abs(u),1.34f,1.0f)*ramp(dy,-7.9f,-4.9f)*ramp(dy,11,7.5f);
+  mask*=ramp(dy,4.2f+12.f*max(0.f,u+.94f),1.7f+9.f*max(0.f,u+.94f));
+  if(mask<=0)continue;
+  float span=max(0.f,1-u*u);
+  Color skin=mix(Color{151,73,45},Color{217,127,76},ramp(u,-1.25f,.84f))*(1-.08f*bell((dy-5.f)/2.1f));
+  float high=(2.03f+.56f*bell((u-.04f)/.3f))*span;
+  float low=3.24f*span;
+  Color c=mix(skin,dy<0?Color{138,54,34}:Color{166,68,46},
+    ramp(dy,-high-.87f,-high+.52f)*ramp(dy,low+1.08f,low-.26f)*ramp(abs(u),1.1f,.82f));
+  c=mix(c,{76,32,23},.92f*bell(dy/.59f)*ramp(abs(u),1.04f,.77f));
+  c=mix(c,{228,151,103},.28f*span*bell((dy-1.47f)/.86f));
+  int q=y*W+x;
+  c=mix(color(frame[q]),c,mask);
+  frame[q]={bytef(c.b),bytef(c.g),bytef(c.r),255};
  }
 }

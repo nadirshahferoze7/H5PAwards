@@ -80,6 +80,12 @@ void face(const Face&f,float t,int phase,Cue cue,bool talking){
  float blink=blinkAt(local,1.47)+blinkAt(local,4.94);
  float brow=.38f*bell((local-1.98)/.36);
  float look=0;
+ if(&f==&aria){
+  look=1.85f*ramp(t,2.72f,3.08f)*ramp(t,3.77f,3.35f);
+  blink=blinkAt(t,3.39f)+blinkAt(t,7.12f);
+  brow+=.86f*bell((t-1.12f)/.44f)+1.19f*bell((t-8.34f)/.52f);
+ }
+ if(&f==&sonia&&talking)blink=blinkAt(t,1.18f)+blinkAt(t,3.67f)+blinkAt(t,7.31f);
  if(talking && &f==team+2){
   brow+=2.05f*bell((t-7.69f)/.39f)+1.45f*bell((t-9.65f)/.45f);
   look=1.66f*ramp(t,8.16f,8.43f)*ramp(t,9.44f,9.15f);
@@ -88,9 +94,10 @@ void face(const Face&f,float t,int phase,Cue cue,bool talking){
  blink*=live;look*=live;brow*=live;
  eyes(f,f.l,blink,brow,look);
  eyes(f,f.r,blink,brow*1.11,look);
- if(talking&&live>0){
+ if(talking&&(&f==&aria||live>0)){
   if(&f==team+2)cue.a=mixSpeaker(t,cue.a);
   float original=live;
+  if(&f==&aria)live=1;
   if(&f==team+2)live*=ramp(t,6.95,7.15)*ramp(t,11.40,11.03);
   lips(f,cue);
   live=original;
@@ -127,9 +134,7 @@ int main(int argc,char**argv){
    int speaker=t<3?0:t<6.93?1:t<11.45?2:3;
    for(int k=0;k<3;k++)face(team[k],t,k+1,cue,id==11&&speaker==k);
   }
-  if(id==32){
-   float keep=live;live=1;lips(team[2],Cue{0,0,0});live=keep;
-  }
+
   if(id==33)for(int k=0;k<3;k++)face(winners[k],t,k,cue,false);
   for(int k=0;k<W*W;k++){
    auto q=features[k];
