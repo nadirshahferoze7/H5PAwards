@@ -1,11 +1,11 @@
 // The Patient Journey, scene 02. C++17 CPU rasterizer. All units in source pixels.
-// Usage: perform <4x RGB24 texture> <first frame> <count> > square.rgb
+// Usage: perform <4x RGB24 texture> <first frame> <count> > nurse.rgba
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <algorithm>
 #include <vector>
-#include <random>
+
 using namespace std;
 constexpr int W=900, S=4, TW=762*S, TH=506*S;
 constexpr float pi=3.14159265f;
@@ -49,7 +49,7 @@ const Key keys[]={
  {3227,.54f,.55f,.35f},{3310,.18f,.12f,.6f},{3390,0,0,0},{5000,0,0,0}
 };
 struct Pose{
- float t,a,o,d,blink,brow,nod,yaw,roll,inspire,zoom,glance;
+ float t,a,o,d,blink,brow,nod,yaw,roll,inspire,glance;
  Pose(int frame){
   t=frame/30.f-.3f;
   float m=t*1000;
@@ -62,7 +62,7 @@ struct Pose{
   nod=.062*bell((t-.52)/.235)-.018*bell((t-1.1)/.34)+.032*bell((t-1.63)/.21)+.033*bell((t-2.49)/.3)+.038*bell((t-3.32)/.24);
   yaw=.055*ramp(t,-.26,.31)-.078*ramp(t,.35,1.1)+.046*ramp(t,1.78,2.6)-.018*ramp(t,2.7,3.37);
   roll=.018*bell((t-.48)/.44)-.036*ramp(t,.7,1.5)+.045*ramp(t,2.34,3.43);
-  inspire=sinf(1.64*t+.06);zoom=1+.038*ramp(t,-.4,4.23);
+  inspire=sinf(1.64*t+.06);
   glance=ramp(t,2.41,2.56)*ramp(t,2.92,2.77);
  }
 };
@@ -90,7 +90,7 @@ Pt project(float u,float v,const Pose &p){
  x=xx*cosf(r)-yy*sinf(r);
  y=xx*sinf(r)+yy*cosf(r);
  float factor=1.f+(zz-depth*mask-12*coat)/780.f;
- float scale=W/336.f*p.zoom*factor;
+ float scale=W/336.f*factor;
  float light=1+mask*(.28f*rot-.14f*tilt)+.016f*sinf(.8f*p.t+u*.01f);
  return {W*.5f+(x+4.4f)*scale,W*.5f+(y-37)*scale,zz,u,v,light};
 }
@@ -159,9 +159,10 @@ Color shade(float u,float v,const Pose &p){
  if(v>102&&v<137&&u>540&&u<637)c=lid(u,v,c,p,u>590);
  return c;
 }
+#include "silhouette.h"
 struct Screen{
- vector<float> z;vector<Color> colors;
- Screen():z(W*W,-1000),colors(W*W){}
+ vector<float> z,opacity;vector<Color> colors;
+ Screen():z(W*W,-1000),opacity(W*W,0),colors(W*W){}
  void triangle(Pt A,Pt B,Pt C,const Pose&p){
   float ex=B.x-A.x,ey=B.y-A.y,fx=C.x-A.x,fy=C.y-A.y;
   float det=ex*fy-fx*ey;
@@ -175,22 +176,10 @@ struct Screen{
    int idx=j*W+i;float depth=A.z*k+B.z*l+C.z*m;
    if(depth<z[idx])continue;
    float u=k*A.u+l*B.u+m*C.u,v=k*A.v+l*B.v+m*C.v;
+   float a=alphaAt(u,v);
+   if(a<=0)continue;
+   opacity[idx]=a;
    colors[idx]=shade(u,v,p)*(k*A.light+l*B.light+m*C.light);z[idx]=depth;
-  }
- }
- void particles(float t){
-  mt19937 gen(412);
-  auto rnd=[&](){return gen()/4294967296.f;};
-  for(int k=0;k<49;k++){
-   float x=rnd()*W,y=rnd()*(W+200),r=1.2f+4*sq(rnd()),theta=rnd()*6.28f;
-   x+=t*(4+r)+9*sinf(theta+t*.97f);y-=(6+2*r)*t;
-   float opacity=(.05f+.29f*sq(sinf(t*.96f+theta)))*max(ramp(x,390,90),ramp(x,675,879));
-   if(opacity<.005f)continue;
-   for(int j=max(0,int(y-3*r));j<min(W,int(y+3*r));j++)
-   for(int i=max(0,int(x-3*r));i<min(W,int(x+3*r));i++){
-    int n=j*W+i;float d=(sq(i-x)+sq(j-y))/(r*r);
-    colors[n]=mix(colors[n],Color{255,232,168},opacity*(.84f*expf(-d)+.16f*expf(-d/5)));
-   }
   }
  }
  void render(int fr,U* out){
@@ -206,9 +195,10 @@ struct Screen{
    }
    copy(curr,curr+364,prev);
   }
-  particles(p.t);
+
   for(int n=0;n<W*W;n++){
    Color c=colors[n];*out++=clamp(c.r+.5f,0.f,255.f);*out++=clamp(c.g+.5f,0.f,255.f);*out++=clamp(c.b+.5f,0.f,255.f);
+   *out++=clamp(opacity[n]*255+.5f,0.f,255.f);
   }
  }
 };
@@ -216,7 +206,8 @@ int main(int argc,char**argv){
  if(argc!=4)return 1;
  FILE*in=fopen(argv[1],"rb");if(!in||fread(tex.data(),1,tex.size(),in)!=tex.size())return 2;
  fclose(in);
- int start=atoi(argv[2]),count=atoi(argv[3]),size=W*W*3;
+ prepareMatte();
+ int start=atoi(argv[2]),count=atoi(argv[3]),size=W*W*4;
  for(int j=0;j<count;j+=8){
   int m=min(8,count-j);vector<U> frames(size*m);
   #pragma omp parallel for num_threads(6)

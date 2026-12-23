@@ -632,7 +632,7 @@ function go(i,auto=true){
   voice.hidden=true
   if(!film.error&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    audio=film
-   if(!film.hasAttribute('src'))film.src='nursing-station.mp4'
+   if(!film.hasAttribute('src'))film.src='nursing-station.mp4?v=layers1'
   }else track.src='visit-v3-2.mp3'
  }else audio.src='visit-v3-'+i+'.mp3'
  sound()
