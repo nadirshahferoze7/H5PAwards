@@ -81,43 +81,53 @@ void explain(float t){
   }
  }
 }
-void meetingExpression(float t){
- // Acknowledgement on "both desks", then a small dip on "one record".
- float lift=beat(t,7.05,7.44,7.88,8.42);
- float nod=beat(t,8.19,8.56,8.64,9.19)+.61f*beat(t,10.07,10.46,10.52,11.08);
- if(lift+nod==0)return;
- memcpy(sourceFrame,frame,sizeof(frame));
- auto joint=[&](float x,float y){
-  float u=(x-447)/55,v=(y-213)/57;
-  float w=ramp(u*u+v*v,1,.32);
-  float depth=sqrtf(max(0.f,1-u*u-v*v))*42;
-  float angle=.073f*nod-.037f*lift;
-  return Vertex{x+w*(.77f*lift-.73f*nod),y+w*(depth*sinf(angle)+(y-254)*(cosf(angle)-1)),x,y};
- };
- for(int y=153;y<=273;y+=3)for(int x=390;x<=504;x+=3){
-  auto a=joint(x,y),b=joint(x+3,y),c=joint(x+3,y+3),d=joint(x,y+3);
-  triangle(a,b,c,parts[0]);triangle(a,c,d,parts[0]);
+// The meeting shot uses one glance inside the two lenses. The head,
+ // frames and shoulders stay on the untouched background plate.
+void meetingGaze(float t){
+ float look=beat(t,7.62f,8.18f,10.05f,10.72f);
+ if(look<=0)return;
+ for(Eye e:{team[2].l,team[2].r}){
+  for(int y=e.y-7;y<=e.y+6;y++)for(int x=e.x-e.w;x<=e.x+e.w;x++){
+   float h=(x-e.x)/e.w,span=max(0.f,1-h*h);
+   float axis=e.y+e.tilt*h,top=axis-e.up*span,bot=axis+e.down*span;
+   float mask=ramp(abs(h),1,.66f)*ramp(y,top-1.65f,top+.43f)*ramp(y,bot+1.05f,bot-.5f);
+   if(mask<=0)continue;
+   float shift=look*mask;
+   Color c=tex(x+shift*.88f,y-shift*(e.w>7?2.52f:1.81f));
+   frame[y*W+x]={bytef(c.b),bytef(c.g),bytef(c.r),255};
+  }
  }
 }
-
 // A single closed lip seam fitted to the angle of the jaw, without enamel.
 // Sample the painted lip surfaces above and below the original smile.
-void relaxSmile(){
+void relaxSmile(bool meeting=false,float vowel=0,float rounding=0){
  for(int y=224;y<260;y++)for(int x=423;x<461;x++){
   float u=(x-441.f)/12.f;
   float seam=243.15f-4.5f*u-.93f*u*u-.26f*bell((u+.12f)/.19f);
+  if(meeting)seam+=.66f-(1.78f-.85f*vowel)*u*u;
   float dy=y-seam;
   float mask=ramp(abs(u),1.34f,1.0f)*ramp(dy,-7.9f,-4.9f)*ramp(dy,11,7.5f);
   mask*=ramp(dy,4.2f+12.f*max(0.f,u+.94f),1.7f+9.f*max(0.f,u+.94f));
   if(mask<=0)continue;
   float span=max(0.f,1-u*u);
   Color skin=mix(Color{151,73,45},Color{217,127,76},ramp(u,-1.25f,.84f))*(1-.08f*bell((dy-5.f)/2.1f));
+  float gap=4.9f*vowel*span*max(0.f,1-(.33f+.48f*rounding)*u*u);
+  float upper=-gap*.22f,lower=gap*.78f;
+  float surface=meeting?(dy<upper?dy-upper:dy-lower):dy;
   float high=(2.03f+.56f*bell((u-.04f)/.3f))*span;
   float low=3.24f*span;
-  Color c=mix(skin,dy<0?Color{138,54,34}:Color{166,68,46},
-    ramp(dy,-high-.87f,-high+.52f)*ramp(dy,low+1.08f,low-.26f)*ramp(abs(u),1.1f,.82f));
-  c=mix(c,{76,32,23},.92f*bell(dy/.59f)*ramp(abs(u),1.04f,.77f));
-  c=mix(c,{228,151,103},.28f*span*bell((dy-1.47f)/.86f));
+  Color c=mix(skin,surface<0?Color{138,54,34}:Color{166,68,46},
+    ramp(surface,-high-.87f,-high+.52f)*ramp(surface,low+1.08f,low-.26f)*ramp(abs(u),1.1f,.82f));
+  c=mix(c,{76,32,23},.92f*bell(surface/.59f)*ramp(abs(u),1.04f,.77f));
+  c=mix(c,{228,151,103},.28f*span*bell((surface-1.47f)/.86f));
+  if(gap>.01f){
+   float depth=dy-upper;
+   float opacity=ramp(depth,-.58f,.5f)*ramp(dy,lower+.55f,lower-.46f)*ramp(gap,0,.98f);
+   Color cavity=mix({56,15,14},{123,46,32},.54f*bell((dy-lower+.42f)/.72f));
+   float enamel=ramp(depth,1.65f*span+.45f,1.65f*span-.48f)*ramp(gap,1.05f,3.6f);
+   cavity=mix(cavity,{221,173,130},enamel*span*.88f);
+   c=mix(c,cavity,opacity);
+  }
   int q=y*W+x;
   c=mix(color(frame[q]),c,mask);
   frame[q]={bytef(c.b),bytef(c.g),bytef(c.r),255};

@@ -115,7 +115,6 @@ int main(int argc,char**argv){
  fclose(fp);
  if(id==14||id==19||id==20)setup(id);
  if(id==19)deskSetup();
- if(id==11)parts.emplace_back(6,442,254,20,16,vector<V2>{{388,150},{510,150},{510,280},{388,280}});
  for(int n=0;n<int(cues.size());n++){
   float t=n/24.f;Cue cue=cues[n];
   // Anticipate speech by a fraction of a frame, pausing at consonants.
@@ -132,7 +131,7 @@ int main(int argc,char**argv){
   if(id==20||id==22)face(sonia,t,1,cue,id==20);
   if(id==11||id==12||id==24||id==32){
    int speaker=t<3?0:t<6.93?1:t<11.45?2:3;
-   for(int k=0;k<3;k++)face(team[k],t,k+1,cue,id==11&&speaker==k);
+   for(int k=0;k<(id==11?2:3);k++)face(team[k],t,k+1,cue,id==11&&speaker==k);
   }
 
   if(id==33)for(int k=0;k<3;k++)face(winners[k],t,k,cue,false);
@@ -142,9 +141,13 @@ int main(int argc,char**argv){
    Color c=mix(color(room[k]),color(q),q.a/255.f);
    frame[k]={bytef(c.b),bytef(c.g),bytef(c.r),255};
   }
-  accent(id,t,left,cue);
+  if(id!=11)accent(id,t,left,cue);
   if(id==32)relaxSmile();
-  if(id==11)meetingExpression(t);
+  if(id==11){
+   meetingGaze(t);
+   float speaking=beat(t,7.12f,7.24f,10.85f,10.99f);
+   relaxSmile(true,speaking*cue.a,clamp(cue.o,0.f,1.f));
+  }
   if(id==19)explain(t);
   graphics(id,t,cues.size()/24.f);
 #ifdef TRANSPARENT
