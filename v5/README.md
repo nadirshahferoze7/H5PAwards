@@ -1,6 +1,6 @@
 # The Patient Journey · Version 5
 
-[Restore the full H5P from GitHub offline](../RECOVERY.md)
+[Optional offline recovery](../RECOVERY.md)
 
 [Play the four acts](https://patient-journey-v5-nursing-nf.workspace-290153.chatgpt.site/?rev=59) · [Hosted full H5P export](https://patient-journey-v5-nursing-nf.workspace-290153.chatgpt.site/downloads/Patient_Journey_4_Acts_v5.h5p) · [Content-only export](../dist/downloads/Patient_Journey_4_Acts_v5_Content_Only.h5p)
 

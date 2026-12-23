@@ -1,12 +1,12 @@
 # Project status · Version 5
 
-[Restore the full H5P from GitHub offline](RECOVERY.md)
+[Optional offline recovery](RECOVERY.md)
 
-[Play Version 5](https://patient-journey-v5-nursing-nf.workspace-290153.chatgpt.site/?rev=59) · [Hosted full H5P](https://patient-journey-v5-nursing-nf.workspace-290153.chatgpt.site/downloads/Patient_Journey_4_Acts_v5.h5p) · [Content-only H5P](dist/downloads/Patient_Journey_4_Acts_v5_Content_Only.h5p)
+[Play Version 5](https://patient-journey-v5-nursing-nf.workspace-290153.chatgpt.site/?rev=59) · [Download the full Version 5 H5P](https://github.com/nadirshahferoze7/H5PAwards/raw/refs/heads/version-5/dist/downloads/Patient_Journey_4_Acts_v5.h5p) · [Content-only H5P](dist/downloads/Patient_Journey_4_Acts_v5_Content_Only.h5p)
 
 ## 23 December 2026
 
-Revision 59 includes the final closed-mouth artwork in scenes 11 and 32. The repository includes a split full package, a standalone content-only export and snapshots of both native JSON files. A clean extraction restored the full package and a separate Python rebuild reproduced both approved SHA-256 digests.
+Revision 59 includes the final closed-mouth artwork in scenes 11 and 32. The repository includes the single full package, its two backup parts, a standalone content-only export and snapshots of both native JSON files. A clean extraction restored the full package and a separate Python rebuild reproduced both approved SHA-256 digests.
 
 Scene 00 now narrates the project goal. The director, receptionist, IT colleague and patient use individual speech contours. The director’s hand gesture is restored. The two seated speakers move within fixed silhouettes. The meeting scene uses a separate mouth and jaw adjustment during the IT line. The nurse settles before the results and recap clips end. The revised opening was tested in a local H5P player.
 

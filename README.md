@@ -4,13 +4,11 @@
 
 [Play revision 59](https://patient-journey-v5-nursing-nf.workspace-290153.chatgpt.site/?rev=59) · [Download everything from GitHub](https://github.com/nadirshahferoze7/H5PAwards/archive/refs/heads/version-5.zip) · [Recovery guide](RECOVERY.md)
 
-## Start here on a new computer
+## [Download the full Version 5 H5P](https://github.com/nadirshahferoze7/H5PAwards/raw/refs/heads/version-5/dist/downloads/Patient_Journey_4_Acts_v5.h5p)
 
-1. Download and extract the entire **version-5** branch ZIP.
-2. On Windows double-click **RESTORE-V5.cmd**. On Mac or Linux run `sh restore-v5.sh`. This joins the two archived parts offline and verifies the full file.
-3. Open **dist/downloads/Patient_Journey_4_Acts_v5.h5p** in [Moodle HVP](MOODLE.md). If all libraries are installed, the [content-only H5P](dist/downloads/Patient_Journey_4_Acts_v5_Content_Only.h5p) is ready without assembly.
+Upload this single file directly in [Moodle HVP](MOODLE.md). It includes the H5P libraries and all 34 narrated scenes. No extraction or restore script is required. If your site already has the libraries, you can also use the [content-only H5P](dist/downloads/Patient_Journey_4_Acts_v5_Content_Only.h5p).
 
-The [hosted full H5P](https://patient-journey-v5-nursing-nf.workspace-290153.chatgpt.site/downloads/Patient_Journey_4_Acts_v5.h5p?rev=59) is a convenience copy. GitHub contains the complete backup. Keep the 4.1 H5P in place as the build input. Earlier source ZIPs and the nursing demo are historical.
+For the complete source, download the branch ZIP above. Both ready-to-use files are in **dist/downloads**. The two recovery parts are an optional backup. Keep the 4.1 H5P as the build input. Earlier source ZIPs and the nursing demo are historical.
 
 ## Find the source
 

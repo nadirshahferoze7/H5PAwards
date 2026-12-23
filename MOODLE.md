@@ -1,8 +1,8 @@
 # Moodle HVP guide · Version 5
 
-[Restore the full H5P from GitHub offline](RECOVERY.md)
+[Optional offline recovery](RECOVERY.md)
 
-[Play Version 5](https://patient-journey-v5-nursing-nf.workspace-290153.chatgpt.site/?rev=59) · [Hosted full H5P](https://patient-journey-v5-nursing-nf.workspace-290153.chatgpt.site/downloads/Patient_Journey_4_Acts_v5.h5p) · [Content-only H5P](dist/downloads/Patient_Journey_4_Acts_v5_Content_Only.h5p)
+[Play Version 5](https://patient-journey-v5-nursing-nf.workspace-290153.chatgpt.site/?rev=59) · [Download the full Version 5 H5P](https://github.com/nadirshahferoze7/H5PAwards/raw/refs/heads/version-5/dist/downloads/Patient_Journey_4_Acts_v5.h5p) · [Content-only H5P](dist/downloads/Patient_Journey_4_Acts_v5_Content_Only.h5p)
 
 Choose Interactive Content (HVP), upload one .h5p and save a test activity. The full file includes the H5P libraries. The smaller file uses libraries already installed on the server. Check Branching Scenario 1.8, Course Presentation 1.25 and Video 1.6 as well as the activity’s question types.
 

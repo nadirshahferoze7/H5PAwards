@@ -2,6 +2,8 @@
 
 The approved release is **version-5, revision 59**. You can recover the website, both Moodle exports and all production sources without a ChatGPT account or access to the original computer.
 
+[Download the full Version 5 H5P](https://github.com/nadirshahferoze7/H5PAwards/raw/refs/heads/version-5/dist/downloads/Patient_Journey_4_Acts_v5.h5p) for Moodle. It is ready to upload. The steps below are for source recovery or a missing export.
+
 ## 1. Get a complete copy
 
 [Download the version-5 ZIP](https://github.com/nadirshahferoze7/H5PAwards/archive/refs/heads/version-5.zip) and extract the whole folder. Open the folder containing this guide. The smaller source ZIPs inside it belong to earlier releases. Developers can also clone the branch.
@@ -13,7 +15,11 @@ cd H5PAwards
 
 ## 2. Get the Moodle package
 
-The full 17,342,993-byte file is stored in two parts under [recovery](recovery) because of the upload limit. Keep them together. You only need one of the following methods.
+Use **dist/downloads/Patient_Journey_4_Acts_v5.h5p** directly. The 17,342,993-byte file includes the libraries. Skip to step 3 if you also want the website.
+
+### Optional fallback if the full file is missing
+
+Keep the two parts under [recovery](recovery) together. Choose one of the following methods.
 
 - **Windows** — Double-click [RESTORE-V5.cmd](RESTORE-V5.cmd). It uses Windows PowerShell to check the result and selects the file in Explorer.
 - **macOS or Linux** — Open a terminal in the extracted folder and run `sh restore-v5.sh`.
