@@ -559,8 +559,17 @@ const {s:scenes,starts,heads,facts,speakers,completion,recap,closing,opening}={
     "button": "Start with narration"
   }
 }
-const main=document.querySelector('main'),audio=document.querySelector('audio'),voice=document.querySelector('#voice')
-function sound(){let title=audio.ended?'Replay narration':audio.paused?(audio.currentTime?'Resume narration':'Play narration'):'Pause narration'
+const main=document.querySelector('main'),track=document.querySelector('audio'),film=document.querySelector('#nurse'),voice=document.querySelector('#voice')
+let audio=track
+function sound(){
+ const motion=main.querySelector('.motion')
+ if(motion){
+  const playing=!audio.paused&&!audio.ended
+  motion.classList.toggle('playing',playing)
+  motion.querySelector('span').textContent=audio.ended?'Replay scene':playing?'Pause scene':audio.currentTime?'Resume scene':'Play scene'
+  return
+ }
+ let title=audio.ended?'Replay narration':audio.paused?(audio.currentTime?'Resume narration':'Play narration'):'Pause narration'
 const intro=main.querySelector('.play-intro')
 if(intro)intro.textContent=audio.ended?'Replay introduction':audio.paused?(audio.currentTime?'Resume introduction':'Play introduction'):'Pause introduction'
 voice.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><span>'+title+'</span>';voice.setAttribute('aria-label',title);voice.title=title}
@@ -568,12 +577,27 @@ voice.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 
 const restart=document.querySelector('#restart'),nav=document.querySelector('nav'),footer=document.querySelector('footer')
 const speak=()=>audio.play().catch(sound)
 voice.onclick=()=>audio.paused?speak():audio.pause()
-audio.onplay=audio.onpause=audio.onended=sound
+for(const media of [track,film]){
+ media.onplay=media.onpause=media.onended=()=>{if(media===audio)sound()}
+}
+function resetMedia(){
+ audio.pause()
+ if(audio===track){track.removeAttribute('src');track.load()}
+ else film.currentTime=0
+ audio=track
+ document.body.classList.remove('nurse')
+ voice.hidden=false
+}
+film.onerror=()=>{
+ if(audio!==film)return
+ film.pause()
+ audio=track
+ track.src='visit-v3-2.mp3'
+ sound()
+}
 function focusScreen(){main.focus({preventScroll:true});window.scrollTo(0,0)}
 function showBrief(){
- audio.pause()
- audio.removeAttribute('src')
- audio.load()
+ resetMedia()
  document.body.className='launch'
  nav.hidden=true
  footer.hidden=true
@@ -586,9 +610,7 @@ function showBrief(){
 function go(i,auto=true){
  document.body.classList.remove('launch')
  nav.hidden=false
- audio.pause()
- audio.removeAttribute('src')
- audio.load()
+ resetMedia()
  restart.hidden=i===-1
  document.body.classList.toggle('complete',i===-1)
  footer.hidden=i===-1
@@ -605,7 +627,14 @@ function go(i,auto=true){
  }
  const [pic,h,t,c]=scenes[i]
  document.querySelector('#photo').style.backgroundImage='url('+pic+'.jpg)'
- audio.src='visit-v3-'+i+'.mp3'
+ if(i===2){
+  document.body.classList.add('nurse')
+  voice.hidden=true
+  if(!film.error&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   audio=film
+   if(!film.hasAttribute('src'))film.src='nursing-station.mp4'
+  }else track.src='visit-v3-2.mp3'
+ }else audio.src='visit-v3-'+i+'.mp3'
  sound()
  const act=starts.filter(n=>n<=i).length
  restart.querySelector('span').textContent='Restart Act '+act
@@ -617,6 +646,11 @@ main.className=i===7?'office':facts[i]?'report':''
 main.innerHTML='<small>ACT '+act+' &nbsp; / &nbsp; '+role.toUpperCase()+' &nbsp; / &nbsp; '+who.toUpperCase()+'</small><h1 class="'+(i?'':'intro')+'">'+h+'</h1>'
 if(i===11)main.innerHTML+=t.split('\n').map(line=>'<p><strong>'+line.split(' · ')[0]+'</strong><br>'+line.split(' · ')[1]+'</p>').join('')
 else main.innerHTML+='<p>'+t+'</p>'
+if(i===2){
+ main.insertAdjacentHTML('beforeend','<button type="button" class="motion"><b aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></b><span>Play scene</span></button><h2 class="respond">How do you respond?</h2>')
+ main.querySelector('.motion').onclick=()=>voice.onclick()
+ sound()
+}
 if(i===7)main.innerHTML+='<section><div class="mail"><small>FROM THE DIRECTOR OF OPERATIONS</small><h2>Check-in delays</h2>Patients report giving the same details twice. Investigate the delay and propose a way to shorten check-in without increasing errors.</div><div class="stats"><small>OUTPATIENT BASELINE</small><dl>'+facts[i].map(x=>'<div><dt>'+x.split('|')[0]+'</dt><dd>'+x.split('|')[1]+'</dd></div>').join('')+'</dl>Simulated figures</div></section>'
 else if(facts[i]){
  const metric=[14,27,32].includes(i)
@@ -653,7 +687,7 @@ if(ok)go(c[0][1]);else main.querySelector('#msg').textContent=quiz?'Hint: Typing
  focusScreen()
  if(auto)speak()
 }
-function openAct(){if(!location.hash)return showBrief();go(location.hash==="#ending"?-1:starts[Number(location.hash.slice(4))-1]??0,true)}
+function openAct(){if(location.hash==="#nurse")return go(2,false);if(!location.hash)return showBrief();go(location.hash==="#ending"?-1:starts[Number(location.hash.slice(4))-1]??0,true)}
 window.addEventListener('hashchange',openAct)
 window.addEventListener('pagehide',()=>audio.pause())
 openAct()

@@ -42,6 +42,8 @@ Ask for any fictional street address and phone number. Show 24 Willow Street and
 
 ### 02 · At the nursing station
 
+**Version 5 motion test.** [Play the shot](dist/nursing-station.mp4). The nurse gives a slight nod and blinks in the pause after “Welcome.” The shot settles as Alex decides what to say. The decision is available independently of video playback. The [H5P excerpt](dist/downloads/Nursing_Station_v5.h5p) uses this scene through the end of Act 1.
+
 Nurse · Nursing station · [Narration](dist/visit-v3-2.mp3)
 
 Welcome. I need your address and phone number for our nursing record.

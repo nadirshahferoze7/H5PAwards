@@ -1,6 +1,10 @@
 # The Patient Journey
 
-**Version 4.1 · Four acts · Willow Hospital**
+**Version 5 · Nursing station proof of concept**
+
+Try the [H5P excerpt](dist/downloads/Nursing_Station_v5.h5p) or [watch the nurse](dist/nursing-station.mp4). This branch adds one animated exchange to scene 02. The [animation notes](v5/README.md) explain how to preview the scene, change the timing and rebuild it with free tools. The full four-act exports below are the stable 4.1 release.
+
+## Version 4.1 · Four acts · Willow Hospital
 
 [Play The Patient Journey](https://patient-journey-act1-nf.workspace-290153.chatgpt.site/?v=4.1) · [Download the H5P packages](https://patient-journey-act1-nf.workspace-290153.chatgpt.site/downloads/?v=4.1)
 

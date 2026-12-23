@@ -1,6 +1,6 @@
 # Illustration and narration index · Version 4.1
 
-The website and both Moodle packages use the same 34 recordings. The numbered filenames are retained from the earlier voice revision so existing references continue to work. The opening reuses the atrium illustration. Narration begins with track 00 after the learner selects **Start with narration**. The closing recap uses its own recording and artwork. See the [storyboard](STORYBOARD.md) for the complete script.
+The Version 5 [animated shot](dist/nursing-station.mp4) uses the original track 02. The [poster](dist/nursing-poster.jpg) is its first frame. The index below lists all 34 original recordings from Version 4.1. The numbered filenames are retained from the earlier voice revision so existing references continue to work. The opening reuses the atrium illustration. Narration begins with track 00 after the learner selects **Start with narration**. The closing recap uses its own recording and artwork. See the [storyboard](STORYBOARD.md) for the complete script.
 
 | Scene | Screen | Illustration | Narration |
 | --- | --- | --- | --- |
