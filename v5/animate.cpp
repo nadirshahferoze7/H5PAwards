@@ -144,6 +144,7 @@ int main(int argc,char**argv){
   }
   if(id!=11)accent(id,t,left,cue);
   if(id==32)relaxSmile();
+  if(id==33)awardSmile();
   if(id==11){
    meetingGaze(t);
    float speaking=beat(t,7.12f,7.24f,10.85f,10.99f);

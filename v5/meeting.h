@@ -56,3 +56,22 @@ void meetingLips(float voice,float rounding){
   p={bytef(c.b),bytef(c.g),bytef(c.r),255};
  }
 }
+
+// Award recap: apply the approved smile at fixed coordinates.
+// Only the lip area is covered. Keep the original nose, jaw, glasses and eyes.
+void awardSmile(){
+ static SmileArt art;
+ for(int y=207;y<252;y++)for(int x=443;x<496;x++){
+  float u=(x-469.5f)/17.8f;
+  float v=y-229.35f+6.3f*u;
+  float coverage=ramp(abs(u),1.4f,1.04f)*ramp(v,-12.8f,-8.8f)*ramp(v,18,13);
+  coverage*=ramp(y,237.8f+.86f*(x-451),233.1f+.86f*(x-451));
+  if(coverage<=0)continue;
+  Color c={};
+  for(float i:{-.33f,0.f,.33f})for(float j:{-.33f,0.f,.33f})
+   c=c+art.at(642+152*(u+i/17.8f),851+8.54f*(y+j-229.35f)+2*u)*(1.f/9);
+  auto &p=frame[y*W+x];
+  c=mix(color(p),c*1.05f,coverage);
+  p={bytef(c.b),bytef(c.g),bytef(c.r),255};
+ }
+}
