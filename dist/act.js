@@ -594,12 +594,12 @@ function resetMedia(){
 }
 function selectClip(i){
  original=i===0?'briefing.mp3':i===33?closing.audio:'visit-v3-'+i+'.mp3'
- film.poster=i===2?'nursing-poster.jpg?v=layers1':'motion/'+i+'.jpg?rev=53'
+ film.poster=i===2?'nursing-poster.jpg?v=layers1':'motion/'+i+'.jpg?rev=54'
  film.preload='none'
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)track.src=original
  else{
   audio=film
-  film.src=i===2?'nursing-station.mp4?v=layers1':'motion/'+i+'.mp4?rev=53'
+  film.src=i===2?'nursing-station.mp4?v=layers1':'motion/'+i+'.mp4?rev=54'
  }
 }
 film.onerror=()=>{

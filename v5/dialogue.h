@@ -7,16 +7,22 @@ const Contour tech={307,68,{271,270,269,266,263,259,256,251,242},{271,273,275,27
 const Contour patient={306,81,{276,275,274,271,269,265,261,256,250},{276,279,279,278,275,271,265,258,250}};
 const Contour groupA={132,30,{241,242,243,243,242,241,238,235,230},{241,242,243,243,242,241,238,235,230}};
 const Contour groupB={278,32,{210,211,211,210,209,208,206,204,201},{210,211,211,210,209,208,206,204,201}};
-const Contour groupC={429,25,{243,243,242,241,240,239,238,236,233},{243,246,247,246,244,242,240,237,233}};
+const Contour groupC={429,24,{243,243,243.1,242,240.6,239,237.8,236,233},{243,245,247.3,246,244.5,242.5,240.8,238,233}};
 float curve(const float *v,float u){
  float a=clamp(8*u,0.f,8.f);
  int i=min((int)a,7);float f=a-i;
  float m=.5f*(v[i+1]-v[max(0,i-1)]),n=.5f*(v[min(8,i+2)]-v[i]);
  return v[i]+f*(m+f*(3*(v[i+1]-v[i])-2*m-n+f*(2*(v[i]-v[i+1])+m+n)));
 }
+// Join the painted smile on either side of the IT speaker's turn.
+float mixSpeaker(float t,float a){
+ float blend=ramp(t,6.96f,7.18f)*ramp(t,11.32f,10.98f);
+ return .72f*(1-blend)+blend*a;
+}
 void lips(const Face&f,Cue cue){
  const Contour &m=&f==&emma?reception:&f==&aria?tech:&f==&sonia?patient:&f==&brian?director:&f==team?groupA:&f==team+1?groupB:groupC;
  float size=m.w,amount=cue.a,round=clamp(cue.o,0.f,1.f);
+ bool meeting=&m==&groupC;
  float center=m.x+.5f*size;
  bool closed=m.down[4]==m.up[4];
  // A fixed jaw outline and corners. Work strictly inside the cheek area.
@@ -30,16 +36,18 @@ void lips(const Face&f,Cue cue){
    float span=max(0.f,4*u*(1-u));
    float top=curve(m.up,u),bottom=curve(m.down,u);
    float rest=bottom-top;
-   float lift=.016f*size*amount*span;
+   float lift=(meeting?.032f:.016f)*size*amount*span;
    float contact=rest*.49f;
-   float opening=amount*size*(.132f-.014f*round)*span*(1-(1-span)*(.34f+.54f*round));
+   float opening=amount*size*(meeting?.273f-.035f*round:.132f-.014f*round)*span*(1-(1-span)*(.34f+.54f*round));
    float a=top+contact*(1-amount)-lift;
    float b=a+opening;
+   if(meeting){a-=.30f*span;b-=.30f*span;}
    Color sum={};
    for(float off:{-.375f,-.125f,.125f,.375f}){
     float y=j+off;
     float d=y<a?a-y:y-b;
     float Y=y+(y<a?top-a:bottom-b)*ramp(d,size*(y<a?.18f:.26f),size*.03f);
+    if(meeting&&y<a)Y-=1.16f*span*ramp(d,3.3f,.25f);
     Color c=tex(X,Y);
     if(y>=a&&y<b){
      float k=(y-a)/opening;
@@ -47,7 +55,7 @@ void lips(const Face&f,Cue cue){
      if(!closed){
       // Retain original painted enamel, hiding it progressively behind the lips.
       float v=(y-a)/max(.01f,rest);
-      float show=ramp(v,1.f,.72f)*ramp(amount,.18f,.68f);
+      float show=ramp(v,meeting?.71f:1.f,meeting?.43f:.72f)*ramp(amount,.18f,.68f);
       inner=mix(inner,tex(X,top+min(rest,y-a)),show);
      }else{
       float edge=min(opening*.54f,size*span*(.018f+.022f*cue.d));

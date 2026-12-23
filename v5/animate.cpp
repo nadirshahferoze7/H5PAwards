@@ -83,15 +83,25 @@ void face(const Face&f,float t,int phase,Cue cue,bool talking){
  blink*=live;look*=live;brow*=live;
  eyes(f,f.l,blink,brow,look);
  eyes(f,f.r,blink,brow*1.11,look);
- if(talking&&live>0)lips(f,cue);
+ if(talking&&live>0){
+  if(&f==team+2)cue.a=mixSpeaker(t,cue.a);
+  float original=live;
+  if(&f==team+2)live*=ramp(t,6.95,7.15)*ramp(t,11.40,11.03);
+  lips(f,cue);
+  live=original;
+ }
 }
 #include "graphics.h"
+#include "acting.h"
+#include "accents.h"
 
 int main(int argc,char**argv){
  if(argc!=4)return 1;
  int id=atoi(argv[1]);readCues(argv[2]);
  FILE*fp=fopen(argv[3],"rb");if(!fp||fread(room,sizeof(room),1,fp)!=1)return 2;
  fclose(fp);
+ if(id==14||id==19||id==20)setup(id);
+ if(id==11)parts.emplace_back(6,442,254,20,16,vector<V2>{{427,233},{472,233},{472,280},{427,280}});
  for(int n=0;n<int(cues.size());n++){
   float t=n/24.f;Cue cue=cues[n];
   // Anticipate speech by a fraction of a frame, pausing at consonants.
@@ -117,6 +127,7 @@ int main(int argc,char**argv){
    Color c=mix(color(room[k]),color(q),q.a/255.f);
    frame[k]={bytef(c.b),bytef(c.g),bytef(c.r),255};
   }
+  accent(id,t,left,cue);
   graphics(id,t,cues.size()/24.f);
 #ifdef TRANSPARENT
   // Export only pixels which differ from the underlying stationary plate.
