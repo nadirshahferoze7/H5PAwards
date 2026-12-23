@@ -1,0 +1,30 @@
+name: Verify and assemble the archived Version 5 H5P
+on:
+  push:
+    branches: [version-5]
+    paths: ['.github/workflows/assemble-v5-once.yml']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    if: github.repository == 'nadirshahferoze7/H5PAwards' && github.event.before == '2059aeb1c473d553fb15519fe1037e2dbc1186be'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Combine the two pinned archive parts and verify the exact package
+        run: |
+          set -eu
+          for part in 001 002; do
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/nadirshahferoze7/H5PAwards/2059aeb1c473d553fb15519fe1037e2dbc1186be/recovery/Patient_Journey_4_Acts_v5.h5p.$part" -o "$part"
+          done
+          cat 001 002 > course.h5p
+          echo '02d9be25b76278163202f07492623fec6b3edc50d8e098575da008d1d3d9e3f0  course.h5p' | sha256sum -c -
+      - name: Store the verified file in the repository object database
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          python3 -c 'import json,base64; print(json.dumps(dict(content=base64.b64encode(open("course.h5p","rb").read()).decode(),encoding="base64")))' > blob.json
+          sha=$(gh api --method POST repos/nadirshahferoze7/H5PAwards/git/blobs --input blob.json --jq .sha)
+          echo "$sha"
+          test "$sha" = "$(git hash-object course.h5p)"
