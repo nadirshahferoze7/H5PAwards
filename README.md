@@ -4,7 +4,7 @@
 
 [Play Version 5](https://patient-journey-v5-nursing-nf.workspace-290153.chatgpt.site/?v=5) · [Full H5P](https://patient-journey-v5-nursing-nf.workspace-290153.chatgpt.site/downloads/Patient_Journey_4_Acts_v5.h5p) · [Content-only H5P](dist/downloads/Patient_Journey_4_Acts_v5_Content_Only.h5p)
 
-All 34 narrated scenes use a fixed background with facial animation, moving diagrams or an award highlight. The original script, eight decisions, two forms, Lean question and six-part recap are preserved. All 576 routes reach Finish.
+All 34 narrated scenes use a fixed background with facial expressions, hand gestures, moving diagrams or an award highlight. The opening now narrates the project goal. The eight decisions, two forms, Lean question and six-part recap are preserved. All 576 routes reach Finish.
 
 The full export is on the private Version 5 site. To recreate it locally run `python3 v5/course.py`. See the [animation and export guide](v5/README.md), [storyboard](STORYBOARD.md), [Moodle instructions](MOODLE.md) and [verification record](PROJECT_STATE.md).
 

@@ -571,7 +571,7 @@ function sound(){
  }
  let title=audio.ended?'Replay narration':audio.paused?(audio.currentTime?'Resume narration':'Play narration'):'Pause narration'
 const intro=main.querySelector('.play-intro')
-if(intro)intro.textContent=audio.ended?'Replay introduction':audio.paused?(audio.currentTime?'Resume introduction':'Play introduction'):'Pause introduction'
+if(intro)intro.textContent=title
 voice.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><span>'+title+'</span>';voice.setAttribute('aria-label',title);voice.title=title}
 
 const restart=document.querySelector('#restart'),nav=document.querySelector('nav'),footer=document.querySelector('footer')
@@ -593,13 +593,13 @@ function resetMedia(){
  voice.hidden=false
 }
 function selectClip(i){
- original=i===33?closing.audio:'visit-v3-'+i+'.mp3'
- film.poster=i===2?'nursing-poster.jpg?v=layers1':'motion/'+i+'.jpg'
+ original=i===0?'briefing.mp3':i===33?closing.audio:'visit-v3-'+i+'.mp3'
+ film.poster=i===2?'nursing-poster.jpg?v=layers1':'motion/'+i+'.jpg?rev=52'
  film.preload='none'
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)track.src=original
  else{
   audio=film
-  film.src=i===2?'nursing-station.mp4?v=layers1':'motion/'+i+'.mp4'
+  film.src=i===2?'nursing-station.mp4?v=layers1':'motion/'+i+'.mp4?rev=52'
  }
 }
 film.onerror=()=>{
@@ -612,19 +612,24 @@ film.onerror=()=>{
  sound()
 }
 function focusScreen(){main.focus({preventScroll:true});window.scrollTo(0,0)}
-function showBrief(){
+function showBrief(auto=false){
  resetMedia()
- document.body.className='launch'
+ document.body.className='cinema opening'
  nav.hidden=true
  footer.hidden=true
- document.querySelector('#photo').style.backgroundImage='url(0.jpg)'
+ selectClip(0)
+ document.querySelector('header').after(film)
  main.className='brief'
- main.innerHTML='<small>PROJECT MANAGEMENT &nbsp; / &nbsp; FOUR ACTS</small><h1>'+opening.title+'</h1><h2>'+opening.challenge+'</h2><p>'+opening.purpose+'</p><ol>'+opening.steps.map(([role,line])=>'<li><strong>'+role+'</strong> '+line+'</li>').join('')+'</ol><div class="brief-actions"><button type="button" class="primary">'+opening.button+'</button><span>'+opening.note+'</span></div>'
- main.querySelector('button').onclick=()=>go(0)
+ main.innerHTML='<small>PROJECT MANAGEMENT &nbsp; / &nbsp; FOUR ACTS</small><h1>'+opening.title+'</h1><h2>'+opening.challenge+'</h2><p>'+opening.purpose+'</p><ol>'+opening.steps.map(([role,line])=>'<li><strong>'+role+'</strong> '+line+'</li>').join('')+'</ol><div class="brief-actions"><button type="button" class="primary play-intro">Play narration</button><button class="visit">Begin the visit</button><span>'+opening.note+'</span></div>'
+ main.querySelector('.play-intro').onclick=()=>voice.onclick()
+ main.querySelector('.visit').onclick=()=>go(1)
+ sound()
+ if(auto)speak()
  focusScreen()
 }
 function go(i,auto=true){
- document.body.classList.remove('launch')
+ if(i===0)return showBrief(auto)
+ document.body.classList.remove('launch','opening')
  nav.hidden=false
  resetMedia()
  restart.hidden=i===-1
@@ -701,7 +706,7 @@ if(ok)go(c[0][1]);else main.querySelector('#msg').textContent=quiz?'Hint: Typing
  focusScreen()
  if(auto)speak()
 }
-function openAct(){if(location.hash==="#nurse")return go(2,false);if(!location.hash)return showBrief();go(location.hash==="#ending"?-1:starts[Number(location.hash.slice(4))-1]??0,true)}
+function openAct(){if(location.hash==="#nurse")return go(2,false);if(!location.hash)return showBrief(true);go(location.hash==="#ending"?-1:starts[Number(location.hash.slice(4))-1]??0,true)}
 window.addEventListener('hashchange',openAct)
 window.addEventListener('pagehide',()=>audio.pause())
 openAct()

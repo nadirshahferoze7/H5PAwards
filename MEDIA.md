@@ -4,8 +4,7 @@ The [storyboard](STORYBOARD.md) uses the same scene numbers. The original record
 
 | Scene | Screen | Illustration | Narration | Animation |
 | --- | --- | --- | --- | --- |
-| Opening | Project challenge and roles | [Hospital atrium](dist/0.jpg) | Text only | Static |
-| 00 | The Patient Journey | [Hospital atrium](dist/0.jpg) | [Track 00](dist/visit-v3-0.mp3) | [Scene 00](dist/motion/0.mp4) |
+| 00 | The Patient Journey · project challenge and roles | [Hospital atrium](dist/0.jpg) | [Briefing](dist/briefing.mp3) | [Scene 00](dist/motion/0.mp4) |
 | 01 | Check in at reception | [Reception](dist/1.jpg) | [Track 01](dist/visit-v3-1.mp3) | [Scene 01](dist/motion/1.mp4) |
 | 02 | At the nursing station | [Nursing station](dist/2.jpg) | [Track 02](dist/visit-v3-2.mp3) | [Scene 02](dist/nursing-station.mp4) |
 | 03 | Why ask twice? | [Nursing station](dist/2.jpg) | [Track 03](dist/visit-v3-3.mp3) | [Scene 03](dist/motion/3.mp4) |

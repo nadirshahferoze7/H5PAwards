@@ -4,12 +4,12 @@
 
 ## What moves
 
-All 34 narrated scenes have a single non-looping video. Learners encounter 26 to 34 of these depending on their decisions. The briefing, decision dialogs and built-in completion page use native H5P elements. The six-concept recap is the last animated slide. **Finish** leads to the completion page. Only **Replay the journey** starts a new attempt.
+All 34 narrated scenes have a single non-looping video. Learners encounter 26 to 34 of these depending on their decisions. The title screen, decision dialogs and built-in completion page use native H5P elements. The six-concept recap is the last animated slide. **Finish** leads to the completion page. Only **Replay the journey** starts a new attempt.
 
 | Scenes | Motion and source |
 | --- | --- |
 | 02, 03, 04, 18, 25, 31 | The nurse moves on a masked relief mesh over [a fixed nursing station](station.png). The original [scene 02 foreground](nurse.webm) includes the voice and VP9 transparency. |
-| 01, 14, 17, 19, 20, 26 | Local facial layers animate the receptionist, director, IT colleague and returning patient. The room and the rest of the portrait remain stationary. |
+| 01, 14, 17, 19, 20, 26 | Local facial layers animate the receptionist, director, IT colleague and returning patient. The [gesture mesh](acting.h) adds small shifts in posture and hand gestures to the director, IT colleague and patient. Movement eases back to a relaxed pose before playback stops. |
 | 11 | The active speaker changes from reception to nursing to IT. The narrator asks the final question. |
 | 07, 14, 32 | Bars for check-in time, errors and satisfaction accompany the native comparison tables. |
 | 23, 27, 29, 30 | Five Whys, the four PDCA steps and the address comparison each have a timed visual cue. |
@@ -17,6 +17,10 @@ All 34 narrated scenes have a single non-looping video. Learners encounter 26 to
 | Other narrated screens | A moving marker connects the roles, steps or handoffs mentioned in the narration. |
 
 The camera is fixed. [perform.cpp](perform.cpp) uses hand-timed mouth poses for the first nursing line. For later dialogue [motion.py](motion.py) estimates mouth opening and rounding from speech energy in different frequency bands. This approximates syllables. [animate.cpp](animate.cpp) isolates the eyes, eyebrows and mouth. [graphics.h](graphics.h) draws the diagrams and award highlight. Graphics and speech are composited into MP4 for cross-player compatibility. Each character or chart can be revised in source. In Moodle, replace the corresponding Video element. Keep the text, fields, answers and choices editable as H5P elements.
+
+## Narrated opening
+
+Scene 00 combines the purpose and the welcome. Run `bash v5/intro.sh` before rendering 00 to rebuild the narration from complete sentences in tracks 00 and 07. The web player opens directly on this slide. In H5P, **Start with narration** opens it from the native cover.
 
 ## Build from the repository root
 

@@ -73,13 +73,14 @@ void eyes(const Face&f,Eye e,float shut,float brow,float glance){
   paint(i,j,c,ramp(abs(h),1.4,1.07)*ramp(abs(b/w+.55),1.46,1.1));
  }
 }
+float live;
 void lips(const Face&f,Cue cue){
  auto [x,y,w,k,c,rest]=f.m;
  float s=f.scale;
  // A shallow hinged jaw, two lip rims and a shaded tooth ridge. The original
  // smile is retained at rest on the portrait and compressed during pauses.
  float scale=w/30;
- float open=cue.a;
+ float open=cue.a*.82f;
  for(int j=(y-1.2*w)*s;j<(y+1.18*w)*s;++j)
  for(int i=(x-1.44*w-f.crop)*s;i<(x+1.44*w-f.crop)*s;++i){
   float h=(i/s+f.crop-x)/w;
@@ -102,10 +103,10 @@ void lips(const Face&f,Cue cue){
    float t=(Y-a)/gape;
    float enamel=ramp(t,.26+.21*cue.d,.12+.19*cue.d)*ramp(gape,.72,3.4*scale);
    Color inner=mix({54,14,14},{130,48,42},.6*bell((t-.96)/.24));
-   inner=mix(inner,{247,209,177},enamel*(.34+.64*span));
+   inner=mix(inner,{228,187,147},enamel*(.21+.48*span)*ramp(gape,1.7,4.8));
    col=mix(tex(X,seam*s),inner,ramp(gape,0,scale*1.3)*ramp(Y,a-.24,a+.48)*ramp(Y,b+.25,b-.43));
   }
-  paint(i,j,col,band);
+  paint(i,j,col,band*live);
  }
 }
 void face(const Face&f,float t,int phase,Cue cue,bool talking){
@@ -113,18 +114,23 @@ void face(const Face&f,float t,int phase,Cue cue,bool talking){
  float blink=blinkAt(local,1.47)+blinkAt(local,4.94);
  float brow=.52*sin(2.42*local)+.64*bell((local-1.98)/.28)+cue.a*.23;
  float look=ramp(local,1.42,1.59)*ramp(local,2.46,2.29);
+ blink*=live;look*=live;brow*=live;
  eyes(f,f.l,blink,brow,look);
  eyes(f,f.r,blink,brow*1.11,look);
- if(talking)lips(f,cue);
+ if(talking&&live>0)lips(f,cue);
 }
 #include "graphics.h"
+#include "acting.h"
 int main(int argc,char**argv){
  if(argc!=4)return 1;
  int id=atoi(argv[1]);readCues(argv[2]);
  FILE*fp=fopen(argv[3],"rb");if(!fp||fread(room,sizeof(room),1,fp)!=1)return 2;
- fclose(fp);
+ fclose(fp);setup(id);
  for(int n=0;n<int(cues.size());n++){
   float t=n/24.f;Cue cue=cues[n];
+  float left=(cues.size()-1-n)/24.f;
+  live=ramp(t,0,.12)*ramp(left,.43,.78);
+
   memset(features,0,sizeof(features));
   if(id==1||id==17||id==26||id==29||id==30)face(emma,t,id%4,cue,id==1||id==17||id==26);
   if(id==14)face(brian,t,1,cue,true);
@@ -137,21 +143,22 @@ int main(int argc,char**argv){
   if(id==33)for(int k=0;k<3;k++)face(winners[k],t,k,cue,false);
   for(int k=0;k<W*W;k++){
    auto q=features[k];
-#ifdef TRANSPARENT
-   float opacity=q.a/255.f;
-   frame[k]={bytef(q.b*opacity),bytef(q.g*opacity),bytef(q.r*opacity),q.a};
-#else
    if(!q.a){frame[k]=room[k];continue;}
    Color c=mix(color(room[k]),color(q),q.a/255.f);
    frame[k]={bytef(c.b),bytef(c.g),bytef(c.r),255};
-#endif
+  }
+  if(!parts.empty()){
+   memcpy(sourceFrame,frame,sizeof(frame));
+   float power=ramp(t,.02,.55)*ramp(left,.43,1.16);
+   for(auto &part:parts)part.draw(t,power,id);
   }
   graphics(id,t,cues.size()/24.f);
 #ifdef TRANSPARENT
-  // Cairo ARGB32 is premultiplied BGRA on little endian. Export straight RGBA.
-  for(auto &p:frame)if(p.a){
-   float inv=255.f/p.a;
-   p={bytef(p.r*inv),bytef(p.g*inv),bytef(p.b*inv),p.a};
+  // Export only pixels which differ from the underlying stationary plate.
+  for(int i=0;i<W*W;i++){
+   auto &p=frame[i];
+   if(!memcmp(&p,&room[i],sizeof(Pixel)))p={0,0,0,0};
+   else swap(p.b,p.r);
   }
 #endif
   if(fwrite(frame,sizeof(frame),1,stdout)!=1)return 4;

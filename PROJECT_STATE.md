@@ -4,6 +4,8 @@
 
 ## 23 December 2026
 
+Scene 00 now narrates the project goal. The director, IT colleague and patient gesture as they speak. The nurse settles before the results and recap clips end. The revised opening was tested in a local H5P player.
+
 All four acts are animated. The web player and H5P use identical MP4s. The previous 4.1 exports and the nurse excerpt remain available.
 
 - A local H5P core player ran the full-length path, including the eight feedback choices. Arbitrary fictional fields, 2/2 quiz scoring, video changes, the recap, Finish and the stationary completion screen were checked. Two poster poses and a Kaizen prompt were refined before final export.

@@ -42,7 +42,9 @@ def compare(z):
     action=e['action'];lib=action['library'].split()[0]
     if lib not in ('H5P.Audio','H5P.Image','H5P.Video'):
      yield lib,re.sub(r'font-size:\d+%','',json.dumps(action['params'],sort_keys=True))
-  assert list(nonmedia(n))==list(nonmedia(before[j]))
+  if j==0:
+   assert 'faster without increasing errors' in str(n) and 'fictional details' in str(n)
+  else:assert list(nonmedia(n))==list(nonmedia(before[j]))
   assert not any('H5P.Audio' in a['library'] for a in actions)
   video,=[a['params'] for a in actions if a['library']=='H5P.Video 1.6']
   assert video['playback']==dict(autoplay=True,loop=False) and video['visuals']['controls']
@@ -67,7 +69,7 @@ def wave(f):
  return np.frombuffer(decode(f,'-vn','-ar','12000','-ac','1','-f','f32le'),'<f4')
 for i in range(34):
  clip=assets[f'videos/scene-{i:02}.mp4']
- a=wave(D/('closing.mp3' if i==33 else f'visit-v3-{i}.mp3'))
+ a=wave(D/('briefing.mp3' if i==0 else 'closing.mp3' if i==33 else f'visit-v3-{i}.mp3'))
  b=wave(clip)[3600 if i==2 else 0:]
  assert len(b)>=len(a)
  corr=np.corrcoef(a,b[:len(a)])[0,1]

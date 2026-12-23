@@ -15,7 +15,7 @@ The eight decisions are shown under the relevant scenes. Each choice leads forwa
 | 3 · Investigate the results | 14–23 · 10 | Compare pilot figures, observe the interviews, then trace five questions. |
 | 4 · Improve and return | 24–33 · 10 | Test a change, follow PDCA, compare addresses and results, then highlight the award. |
 
-Keep the room still. Use one synchronized clip per narrated screen. The slide count includes optional feedback routes. The recap is scene 33. The native briefing, eight decision dialogs and completion page are separate. See the [media index](MEDIA.md) for each clip.
+Keep the room still. Use one synchronized clip per narrated screen. The slide count includes optional feedback routes. The recap is scene 33. The native title screen, eight decision dialogs and completion page are separate. See the [media index](MEDIA.md) for each clip.
 
 ## Before Act 1 · The Patient Journey
 
@@ -29,15 +29,15 @@ In this four-act project management simulation, you’ll use Lean to spot unnece
 
 Use fictional details only.
 
-**Start with narration** opens scene 00. The briefing is text only. The first recording begins in scene 00. Direct act links skip this briefing. In the web player, **Replay the journey** returns to the briefing and **Restart Act 1** returns to scene 00.
+The web player opens on scene 00. In H5P, **Start with narration** opens the same narrated briefing from the cover. In the web player, **Replay the journey** returns to the briefing and **Restart Act 1** returns to scene 00.
 
 ## Act 1 · The patient visit
 
 ### 00 · The Patient Journey
 
-Narrator · Hospital atrium · [Narration](dist/visit-v3-0.mp3)
+Narrator · Hospital atrium · [Narration](dist/briefing.mp3)
 
-Welcome to Willow Hospital. Today, you’re Alex, a patient. Tomorrow, you’ll lead a project to improve check-in. During your visit, notice where you lose time.
+Welcome to Willow Hospital. The director wants a shorter check-in without more errors. Today, you’re Alex, a patient. Tomorrow, you’ll lead a project to improve check-in. During your visit, notice where you lose time.
 
 - Begin the visit → scene 01
 

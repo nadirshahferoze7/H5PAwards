@@ -42,7 +42,7 @@ void glow(float x,float y,float strength,unsigned c){
 }
 struct CueCard{int scene;const char* first,*second,*third;};
 const CueCard cards[]={
- {0,"Patient","Project lead","Patient"},
+ {0,"Check-in","Project lead","Return visit"},
  {5,"Reception","Nursing","Waiting"},
  {6,"First form","Second form","Delay"},
  {8,"Team","Scope","Goal"},
@@ -63,7 +63,8 @@ const CueCard cards[]={
 void pathGraphic(const vector<const char*>&names,double u,int id){
  int count=names.size();float width=count==3?370:424;
  float x=300-width/2,dx=width/(count-1),y=418;
- double progress=u*(count-1);
+ double position=u*(count-1); double step=floor(position);
+ double progress=step+ramp(position-step,.14,.84); u=progress/(count-1);
  ink(paper,.3);line(x,y,x+width,y,3);
  ink(mint);line(x,y,x+width*u,y,4);
  for(int j=0;j<count;j++){
@@ -84,7 +85,7 @@ void graphics(int id,float t,float duration){
  auto surface=cairo_image_surface_create_for_data((unsigned char*)frame,0,W,W,W*4);
  ctx=cairo_create(surface);
  cairo_set_line_cap(ctx,1);cairo_select_font_face(ctx,"DejaVu Sans",0,1);
- float u=ramp(t/duration,.06,.89);
+ float u=clamp((t/duration-.05f)/.86f,0.f,1.f);
  if(id==33){
   // A glint traces the glass award. Keep the team's faces and window frames clear.
   float q=fmodf(t,8.53f)/8.53f,v=ramp(q,.06,.61);
@@ -92,7 +93,7 @@ void graphics(int id,float t,float duration){
   float strength=ramp(q,.05,.19)*ramp(q,.71,.53);
   ink(warm,.72*strength);ring(428,322,45,a-.45,a,2.4);
   glow(428+45*cos(a),322+45*sin(a),strength,warm);
-  ink(mint,.16+.09*cos(t*1.55));line(409,326,418,336,6);line(418,336,442,305,6);
+  ink(mint,.16+.09*cos(t*1.55)*ramp(duration-t,.6,1.5));line(409,326,418,336,6);line(418,336,442,305,6);
  }else{
   // Stationary, transparent scrim beneath the motion graphics.
   for(int j=308;j<600;j++){
@@ -111,7 +112,7 @@ void graphics(int id,float t,float duration){
    float sizes[][3]={{1,.03,.65},{5.f/12,.14,.88},{.5,.01,.95}};
    int k=id==7?0:id==14?1:2;
    for(int j=0;j<3;j++){
-    float x=114+186*j,q=ramp(t/duration,.05+.225*j,.34+.225*j);
+    float x=114+186*j,q=ramp(t/duration,.08+.25*j,.30+.25*j);
     unsigned c=k==1&&j==1?warm:mint;
     text(values[k][j],x,431,36,c,.84+.16*q);
     ink(paper,.23);line(x-67,452,x+67,452,6);

@@ -9,7 +9,7 @@ def run(*args): sp.run(list(map(str,args)),check=True)
 ff=['ffmpeg','-nostdin','-v','error','-threads','2','-filter_threads','2','-y']
 def speech(audio):
  raw=np.frombuffer(sp.check_output(ff+['-i',str(audio),'-ar','24000','-ac','1','-f','s16le','-']),dtype='<i2').astype('f')/32768
- frames=(len(raw)+999)//1000+6
+ frames=(len(raw)+999)//1000+14
  x=np.pad(raw,(700,frames*1000-len(raw)+700))
  win=np.lib.stride_tricks.sliding_window_view(x,2000)[::1000][:frames]
  spec=abs(np.fft.rfft(win*np.hanning(2000),axis=1))**2
@@ -26,7 +26,7 @@ def speech(audio):
  return np.stack(list(map(smooth,[gape,roundness,teeth])),axis=1).astype('<f4')
 def render(i):
  if i==2:return
- file=D/('closing.mp3' if i==33 else f'visit-v3-{i}.mp3')
+ file=D/('briefing.mp3' if i==0 else 'closing.mp3' if i==33 else f'visit-v3-{i}.mp3')
  art='celebration.png' if i==33 else str(story['s'][i][0])+'.jpg'
  cues=speech(file); cues.tofile(tmp/'cue')
  out=folder/f'{i}.mp4'
@@ -40,7 +40,7 @@ def render(i):
   cmd=[tmp/'animate',str(i),tmp/'cue',tmp/'bg']
   args+=['-i',file,'-map','0:v','-map','1:a']
  with sp.Popen(cmd,stdout=sp.PIPE) as p:
-  sp.run(ff+args+['-af','apad','-t',str(len(cues)/24),'-c:v','libx264','-crf','20','-preset','veryfast','-pix_fmt','yuv420p','-g','480','-sc_threshold','0','-threads','3','-c:a','aac','-ar','48000','-b:a','80k','-movflags','+faststart',str(tmp/'clip.mp4')],stdin=p.stdout,check=True)
+  sp.run(ff+args+['-af','apad','-t',str(len(cues)/24),'-c:v','libx264','-crf','22','-preset','veryfast','-pix_fmt','yuv420p','-g','480','-sc_threshold','0','-threads','3','-c:a','aac','-ar','48000','-b:a','80k','-movflags','+faststart',str(tmp/'clip.mp4')],stdin=p.stdout,check=True)
   if p.wait():raise RuntimeError('render failed')
  run(*ff,'-i',tmp/'clip.mp4','-frames:v','1','-q:v',3,folder/f'{i}.jpg')
  (tmp/'clip.mp4').replace(out)

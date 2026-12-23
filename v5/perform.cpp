@@ -68,6 +68,8 @@ struct Pose{
   roll=.023*sin(1.28*t)-.007*sin(2.55*t);
   inspire=sin(1.64*t);
   glance=ramp(t,1.24,1.36)*ramp(t,1.98,1.85)+ramp(t,7.02,7.17)*ramp(t,7.55,7.44);
+  float settle=ramp(cues.size()/24.f-t,.38f,1.03f);
+  blink*=ramp(cues.size()/24.f-t,.62f,1.f); glance*=settle; brow*=settle; nod*=settle; yaw*=settle;roll*=settle;inspire*=settle;a*=.85f*ramp(cues.size()/24.f-t,.25f,.43f);
 #else
   t=frame/30.f-.3f;
   float m=t*1000;
@@ -234,7 +236,7 @@ int main(int argc,char**argv){
  int start=atoi(argv[2]),count=atoi(argv[3]),size=W*W*4;
  for(int j=0;j<count;j+=8){
   int m=min(8,count-j);vector<U> frames(size*m);
-  #pragma omp parallel for num_threads(6)
+  #pragma omp parallel for num_threads(3)
   for(int i=0;i<m;i++){Screen s;s.render(start+j+i,frames.data()+i*size);}
   if(fwrite(frames.data(),1,size*m,stdout)!=size*m)return 3;
  }

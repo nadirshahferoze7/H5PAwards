@@ -23,7 +23,7 @@ sys.path.insert(0,'v5')
 import motion as m
 i=int(sys.argv[1])
 tmp=m.Path(sys.argv[2])
-audio=m.D/('closing.mp3' if i==33 else f'visit-v3-{i}.mp3')
+audio=m.D/('briefing.mp3' if i==0 else 'closing.mp3' if i==33 else f'visit-v3-{i}.mp3')
 m.speech(audio).tofile(tmp/'cue')
 art=m.D/('celebration.png' if i==33 else str(m.story['s'][i][0])+'.jpg')
 if art.name=='2.jpg':

@@ -16,7 +16,9 @@ def convert(record):
  story=record['branchingScenario']
  nodes=[n for n in story['content'] if n['type']['library'].startswith('H5P.CoursePresentation ')]
  assert len(nodes)==34
+ story['startScreen']['startScreenSubtitle']='<p>Select <strong>Start with narration</strong> to hear the project briefing. Use the video controls to pause or replay.</p>'
  assets={}
+ story['endScreens'][0]['endScreenImage'].update(path='images/scene-33.jpg',mime='image/jpeg',width=600,height=600)
  for i,node in enumerate(nodes):
   v=node['type']['params']
   slide=v['presentation']['slides'][0]
@@ -33,7 +35,16 @@ def convert(record):
      params=dict(sources=[dict(path=vid,mime='video/mp4')],visuals=dict(controls=True,fit=True,
         poster=dict(path=poster,mime='image/jpeg',width=sz,height=sz,copyright={'license':'U'})),
         playback=dict(autoplay=True,loop=False)))
-  if i==33:
+  if i==0:
+   place(video,56,6,44,88)
+   place(el[0],2.5,4,52,10,78)
+   place(el[1],2.5,15,52,18,112)
+   place(el[2],2.5,35,52,63,85)
+   opening=json.loads((root/'storyboard.json').read_text())['opening']
+   for item,text in zip(el,['PROJECT MANAGEMENT   /   FOUR ACTS',opening['challenge'],opening['purpose']+'<br/><br/>'+'<br/>'.join('<strong>'+role+'</strong> '+line for role,line in opening['steps'])+'<br/><br/>'+opening['note']]):
+    par=item['action']['params']
+    par['text']=re.sub(r'(?<=;">).*?(?=</span>)',lambda _:text,par['text'])
+  elif i==33:
    place(video,58,8,42,84)
   elif i in (1,4,5,7,10,14,23,27,29,32):
    cut={1:62,4:62,5:44}.get(i,54)
@@ -70,7 +81,7 @@ def build():
   payload={'h5p.json':json.dumps(manifest,ensure_ascii=False).encode(),'content/content.json':json.dumps(record,ensure_ascii=False).encode()}
   for art in (story['startScreen']['startScreenImage'],story['endScreens'][0]['endScreenImage']):
    file='content/'+art['path']
-   payload[file]=src.read(file)
+   if art['path'] not in media:payload[file]=src.read(file)
   for dest,path in media.items():
    payload['content/'+dest]=path.read_bytes()
   for suffix in ('','_Content_Only'):
