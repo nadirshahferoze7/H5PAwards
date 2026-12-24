@@ -1,8 +1,8 @@
 # Current Moodle HVP download
 
-[Patient_Journey_Aligned.h5p](https://github.com/nadirshahferoze7/H5PAwards/raw/refs/heads/hvp-layout/dist/downloads/Patient_Journey_Aligned.h5p) · [Setup, editing and verification](revision/README.md)
+[Patient_Journey_Audio.h5p](https://github.com/nadirshahferoze7/H5PAwards/raw/refs/heads/hvp-layout/dist/downloads/Patient_Journey_Audio.h5p) · [Setup, editing and verification](revision/README.md)
 
-Use this 34-slide edition for standard Course Presentation with autoplay. Test in Save and display. On browsers that require interaction, start the first video manually. This branch preserves the earlier downloads for recovery. The older manual-play instructions below apply only to those editions.
+Use this standard Course Presentation with autoplay. It has 34 learner screens and 35 editor slots. Slot 2 is silent and bypassed to keep reception audio out of the opening screen. Keep it in place. Test in Save and display. On browsers that require interaction, start the first video manually. This branch preserves the earlier downloads for recovery. The older manual-play instructions below apply only to those editions.
 
 ## Earlier builds
 
