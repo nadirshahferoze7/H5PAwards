@@ -18,6 +18,37 @@ jobs:
           php-version: '8.3'
           extensions: mysqli, intl, zip, mbstring, gd, soap, sodium, curl, xml, opcache, exif
           ini-values: max_input_vars=6000, memory_limit=768M, post_max_size=80M, upload_max_filesize=70M
+      - name: Inspect dependencies in the disposable test copy
+        run: |
+          python3 - <<'PY'
+          import json, zipfile, pathlib, hashlib
+          d=pathlib.Path('dist/downloads')
+          full=zipfile.ZipFile(d/'Patient_Journey_HVP.h5p')
+          small=zipfile.ZipFile(d/'Patient_Journey_Moodle.h5p')
+          def key(x):
+              return '{machineName}-{majorVersion}.{minorVersion}'.format(**x)
+          libs={k.split('/')[0]:json.loads(full.read(k)) for k in full.namelist() if k.count('/')==1 and k.endswith('/library.json')}
+          keep=set()
+          def visit(obj):
+              for group in ['preloadedDependencies','editorDependencies','dynamicDependencies']:
+                  for child in obj.get(group,[]):
+                      name=key(child)
+                      if name not in keep:
+                          keep.add(name)
+                          if name not in libs: print('Missing',name,'from',obj.get('machineName'))
+                          else: visit(libs[name])
+          visit(json.loads(small.read('h5p.json')))
+          print('Retain',sorted(keep),'Omit',sorted(set(libs)-keep))
+          for name,obj in libs.items():
+              if 'H5P.InteractiveVideo' in str(obj):print('references IV',name)
+          out=d/'Willow_HVP.h5p'
+          with zipfile.ZipFile(out,'w') as z:
+              for package in [small,full]:
+                  for item in package.infolist():
+                      if package==small or item.filename.split('/')[0] in keep:
+                          z.writestr(item,package.read(item))
+          print('Package digest',hashlib.sha256(out.read_bytes()).hexdigest(),out.stat().st_size)
+          PY
       - name: Create isolated test course
         run: |
           git clone -q --depth 1 -b MOODLE_405_STABLE https://github.com/moodle/moodle.git "$RUNNER_TEMP/moodle" &
@@ -35,7 +66,7 @@ jobs:
         run: |
           php -d max_input_vars=6000 -d upload_max_filesize=70M -d post_max_size=80M -d memory_limit=768M -S 127.0.0.1:8099 -t "$RUNNER_TEMP/moodle" > "$RUNNER_TEMP/http.log" 2>&1 &
           trap 'grep -iE "Fatal error|Uncaught|PHP Warning" "$RUNNER_TEMP/http.log" |tail -10 || true' EXIT
-          php -r 'define("CLI_SCRIPT",true);require getenv("RUNNER_TEMP")."/moodle/config.php";\core\session\manager::set_user(get_admin());$interface=\mod_hvp\framework::instance("interface");$folder=make_temp_directory(uniqid("hvp-"));$interface->getUploadedH5pFolderPath($folder);$interface->getUploadedH5pPath($folder.".h5p");copy(getenv("GITHUB_WORKSPACE")."/dist/downloads/Patient_Journey_HVP.h5p",$folder.".h5p");$val=\mod_hvp\framework::instance("validator");var_dump($val->isValidPackage());var_dump($interface->getMessages("error"));' || true
+          php -r 'define("CLI_SCRIPT",true);require getenv("RUNNER_TEMP")."/moodle/config.php";\core\session\manager::set_user(get_admin());$interface=\mod_hvp\framework::instance("interface");$folder=make_temp_directory(uniqid("hvp-"));$interface->getUploadedH5pFolderPath($folder);$interface->getUploadedH5pPath($folder.".h5p");copy(getenv("GITHUB_WORKSPACE")."/dist/downloads/Willow_HVP.h5p",$folder.".h5p");$val=\mod_hvp\framework::instance("validator");var_dump($val->isValidPackage());var_dump($interface->getMessages("error"));' || true
           python3 -u - <<'PY'
           from playwright.sync_api import sync_playwright
           from pathlib import Path
@@ -46,7 +77,7 @@ jobs:
           p.on('pageerror',lambda e:print('browser',e.stack[:450]))
           def log(response):
               if 'libraryupload' in response.url.lower():
-                  print('HVP response',response.status,response.text()[:480])
+                  print('HVP response',response.status,len(response.body()))
           p.on('response',log)
           base='http://127.0.0.1:8099/'
           p.goto(base+'login/index.php')
@@ -61,21 +92,26 @@ jobs:
               p.locator('#loginbtn').click()
               p.wait_for_timeout(5000)
           validated=0
-          for f in ['Patient_Journey_HVP.h5p','Patient_Journey_Moodle.h5p']:
+          for f in ['Willow_HVP.h5p','Patient_Journey_Moodle.h5p']:
               print('TEST',f)
               p.goto(base+'course/modedit.php?add=hvp&course=2&section=0&return=0',timeout=90000)
               p.wait_for_timeout(6000)
               print(p.locator('body').inner_text()[:600])
               print('frames',len(p.frames),[fr.locator('body').inner_text()[:300] for fr in p.frames])
               for frame in p.frames:
-                  if frame.get_by_text('Upload',exact=True).count():
+                  if 'H5P Hub' in frame.locator('body').inner_text() and frame.get_by_text('Upload',exact=True).count():
                       frame.get_by_text('Upload',exact=True).first.click(force=True)
-                      frame.locator('input[type=file]').last.set_input_files('dist/downloads/'+f)
+                      frame.locator('input[type=file]').first.set_input_files('dist/downloads/'+f)
                       frame.get_by_text('Use',exact=True).last.click()
                       p.wait_for_timeout(13000)
                       print('AFTER',frame.locator('body').inner_text()[:650])
                       print('slides',[(fr.locator('.h5p-slide').count(),fr.locator('body').inner_text()[:160]) for fr in p.frames])
                       validated+=int(any(fr.locator('.h5p-slide').count()==34 for fr in p.frames))
+                      if any(fr.locator('.h5p-slide').count()==34 for fr in p.frames):
+                          p.locator('#id_submitbutton').click()
+                          p.wait_for_timeout(5000)
+                          print('Saved?',p.url.split('?')[0],p.locator('body').inner_text()[:550])
+                          print('Loaded slide counts',[fr.locator('.h5p-slide').count() for fr in p.frames])
                       break
           assert validated==2
           PY
