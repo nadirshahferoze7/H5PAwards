@@ -40,9 +40,19 @@ page.goto('http://127.0.0.1:8765/check.html')
 page.wait_for_timeout(900)
 print(page.locator('body').inner_text()[:300],page.evaluate("document.querySelector('.h5p-current')?.outerHTML.slice(0,500)"))
 def check(i):
- page.wait_for_timeout(460)
+ page.wait_for_timeout(350)
+ assert page.evaluate("Array.from(document.querySelectorAll('video,audio')).every(a=>a.paused)"),i
+ v=page.locator('.h5p-current video')
+ v.click()
+ page.wait_for_timeout(160)
+ if v.evaluate('v=>v.paused'):v.evaluate('v=>v.play()')
+ page.wait_for_function("document.querySelector('.h5p-current video').currentTime>0")
+ if i in (0,1,5,11,14,33):
+  import base64
+  shot=base64.b64encode(page.locator('#target').screenshot(type='jpeg',quality=68)).decode()
+  for offset in range(0,len(shot),5000):print('shot',i,shot[offset:offset+5000])
  assert page.evaluate('player.currentSlideIndex')==i,i
- b=page.evaluate("""()=>{let s=document.querySelector('.h5p-current');let v=s.querySelector('video');let a=s.querySelector('a.h5p-press-to-go');let r=a.getBoundingClientRect();return [s.id,v?.paused,v?.currentTime,document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.className,[...s.querySelectorAll('.h5p-element-inner')].filter(x=>x.scrollHeight>x.clientHeight+2||x.scrollWidth>x.clientWidth+2).map(x=>[x.innerText.slice(0,20),x.scrollHeight-x.clientHeight,x.scrollWidth-x.clientWidth]),s.querySelector('[role=document]').style.background.slice(0,70)]}""")
+ b=page.evaluate("""()=>{let s=document.querySelector('.h5p-current');let v=s.querySelector('video');let a=s.querySelector('a.h5p-press-to-go');let r=a.getBoundingClientRect();return [s.id,v?.paused,v?.currentTime,document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.className,[...s.querySelectorAll('.h5p-element,.h5p-element-inner,.h5p-element-outer')].filter(x=>x.scrollHeight>x.clientHeight+2||x.scrollWidth>x.clientWidth+2).map(x=>[x.innerText.slice(0,20),x.scrollHeight-x.clientHeight,x.scrollWidth-x.clientWidth]),s.style.backgroundImage.slice(-16)]}""")
  print(i,b)
  if i==5:
   print('quiz',page.locator('.h5p-current').inner_text()[:400])
@@ -59,3 +69,5 @@ page.wait_for_timeout(500)
 print('Overlap samples',page.evaluate('overlaps.length'),page.evaluate('overlaps.slice(0,3)'))
 print('Replay',page.evaluate('player.currentSlideIndex'))
 assert not errors
+assert not page.evaluate('overlaps.length')
+assert page.evaluate('player.currentSlideIndex')==0

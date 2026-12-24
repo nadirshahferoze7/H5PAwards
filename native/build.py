@@ -45,11 +45,12 @@ for i,original in enumerate(p):
  vid=old[-1];vp=vid['action']['params']
  files[vp['sources'][0]['path']]=(D/'nursing-station.mp4' if i==2 else D/'motion'/f'{i}.mp4').read_bytes()
  files[vp['visuals']['poster']['path']]=(D/'nursing-poster.jpg' if i==2 else D/'motion'/f'{i}.jpg').read_bytes()
- vp['playback']['autoplay']=True
+ vp['playback']['autoplay']=False
  act=sum(i>=k for k in d['starts'])
  mint='91efda'
  if i<33: _,title,line,choices=d['s'][i]
- add(vid,60,3,39,78)
+ add(vid,61,1,37,74)
+ label('Press ▶ on the video for narration',59,75,41,8,76,mint,True,True)
  if i==0:
   o=d['opening']
   label('WILLOW HOSPITAL    /    PROJECT MANAGEMENT    /    FOUR ACTS',3,3,56,8,72,mint,True)

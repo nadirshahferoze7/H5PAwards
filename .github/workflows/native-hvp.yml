@@ -15,3 +15,26 @@ jobs:
       - run: |
           pip install playwright==1.51.0
           bash native/run.sh
+  packages:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sha256sum -c v5/exports.sha256
+          python3 native/build.py
+      - name: Store both native packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for file in dist/downloads/Patient_Journey_HVP*.h5p; do
+            unzip -tq "$file"
+            python3 -c 'import json,base64,sys; print(json.dumps(dict(content=base64.b64encode(open(sys.argv[1],"rb").read()).decode(),encoding="base64")))' "$file" > "$RUNNER_TEMP/blob.json"
+            sha=$(gh api --method POST repos/nadirshahferoze7/H5PAwards/git/blobs --input "$RUNNER_TEMP/blob.json" --jq .sha)
+            test "$sha" = "$(git hash-object "$file")"
+            echo "OK $file $sha"
+          done
