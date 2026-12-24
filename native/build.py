@@ -37,7 +37,7 @@ def label(t,x,y,w,h,size=90,c='ffffff',strong=False,center=False):
  add(e,x,y,w,h)
 def button(title,n,y,x=3,w=55,h=10,secondary=False):
  rects.append((x,y,w,h,round(h*3.8),'194658' if secondary else '8beed9'))
- label(title,x+.3,y+.55,w-.6,h-1,78 if len(title)>48 else 88,'ffffff' if secondary else '062431',True,True)
+ label(title,x+.3,y+(h-4.5)/2,w-.6,(h+4.5)/2,80 if len(title)>48 else 94,'ffffff' if secondary else '062431',True,True)
  add(dict(title=title,goToSlideType='specified',goToSlide=34 if n==-1 else n+1,invisible=False,backgroundOpacity=0,displayAsButton=False,alwaysDisplayComments=False),x,y,w,h)
 for i,original in enumerate(p):
  els=[];rects=[]
@@ -49,7 +49,7 @@ for i,original in enumerate(p):
  act=sum(i>=k for k in d['starts'])
  mint='91efda'
  if i<33: _,title,line,choices=d['s'][i]
- add(vid,61,1,37,74)
+ add(vid,60,3,39,69.333)
  label('Press ▶ on the video for narration',59,75,41,8,76,mint,True,True)
  if i==0:
   o=d['opening']
@@ -65,8 +65,8 @@ for i,original in enumerate(p):
   label('Journey complete',3,10,56,12,136,'ffffff',True)
   label(d['completion'],3,22,56,15,86)
   for j,(name,lesson) in enumerate(d['recap']):
-   label(name,3,37+j*8,16,8,69,mint,True)
-   label(lesson,19,37+j*8,40,8,67)
+   label(name,3,37+j*8,16,8,74,mint,True)
+   label(lesson,19,37+j*8,40,8,74)
   button('Replay the journey',0,86,h=11)
  else:
   who='Team meeting' if i==11 else d['speakers'][i]
@@ -96,7 +96,7 @@ for i,original in enumerate(p):
      rects.append((3,top+j*ht,55,ht-.22,1,'103646' if j%2==0 else '0b2d3d'))
      for k,cell in enumerate(row.split('|')):
       label(cell,3+cut[k],top+j*ht,cut[k+1]-cut[k],ht,70 if cols==2 else 76,mint if k==0 or (j==0 and cols>2) else 'ffffff',k==0 or (j==0 and cols>2))
-   else:label(line,3,24,56,by-25,83 if i==11 else 94)
+   else:label(line,3,24,56,by-25,89 if i==11 else 101)
    for j,(txt,n) in enumerate(choices):button(txt,n,by+j*11,h=10 if len(choices)>1 else 12)
   if i!=5 and i!=d['starts'][act-1]:button('Restart Act '+str(act),d['starts'][act-1],84,62,34,12,True)
  path=f'images/layout-{i:02}.png'

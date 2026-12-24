@@ -46,20 +46,26 @@ def check(i):
  v.click()
  page.wait_for_timeout(160)
  if v.evaluate('v=>v.paused'):v.evaluate('v=>v.play()')
- page.wait_for_function("document.querySelector('.h5p-current video').currentTime>0")
- if i in (0,1,5,11,14,33):
+ page.wait_for_function("document.querySelector('.h5p-current video').currentTime>0.45")
+ if i in (5,11,14,33):
   import base64
   shot=base64.b64encode(page.locator('#target').screenshot(type='jpeg',quality=68)).decode()
   for offset in range(0,len(shot),5000):print('shot',i,shot[offset:offset+5000])
  assert page.evaluate('player.currentSlideIndex')==i,i
  b=page.evaluate("""()=>{let s=document.querySelector('.h5p-current');let v=s.querySelector('video');let a=s.querySelector('a.h5p-press-to-go');let r=a.getBoundingClientRect();return [s.id,v?.paused,v?.currentTime,document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.className,[...s.querySelectorAll('.h5p-element,.h5p-element-inner,.h5p-element-outer')].filter(x=>x.scrollHeight>x.clientHeight+2||x.scrollWidth>x.clientWidth+2).map(x=>[x.innerText.slice(0,20),x.scrollHeight-x.clientHeight,x.scrollWidth-x.clientWidth]),s.style.backgroundImage.slice(-16)]}""")
  print(i,b)
+ assert not b[1] and 'press-to-go' in b[3]
+ if i in (1,4):
+  fields=page.locator('.h5p-current textarea')
+  fields.nth(0).fill('Example Street')
+  fields.nth(1).fill('555123')
  if i==5:
   print('quiz',page.locator('.h5p-current').inner_text()[:400])
   page.locator('.h5p-current .h5p-answer').first.click()
   page.locator('.h5p-current .h5p-answer').nth(1).click()
   page.locator('.h5p-current .h5p-question-check-answer').first.click()
   page.wait_for_timeout(300)
+  assert page.evaluate('player.getScore()')==2
   print('quiz score',page.evaluate('player.getScore()'))
  return b
 for i in range(34):
