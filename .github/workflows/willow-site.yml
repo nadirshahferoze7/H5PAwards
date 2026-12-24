@@ -16,3 +16,24 @@ jobs:
           python3 site-edition/build.py
           pip install playwright==1.51.0
           bash site-edition/test/run.sh
+  archive:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reproduce the approved package
+        run: |
+          python3 site-edition/build.py
+          echo '1673d7653c2eaed3704431c1d2cae7e011bbda778cf562a47a2f20bf5bbd254d  dist/downloads/Patient_Journey_Site_Edition.h5p' | sha256sum -c -
+      - name: Save verified H5P object
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -c 'import json,base64; print(json.dumps(dict(content=base64.b64encode(open("dist/downloads/Patient_Journey_Site_Edition.h5p","rb").read()).decode(),encoding="base64")))' > "$RUNNER_TEMP/blob.json"
+          sha=$(gh api --method POST repos/nadirshahferoze7/H5PAwards/git/blobs --input "$RUNNER_TEMP/blob.json" --jq .sha)
+          echo "$sha"
+          test "$sha" = "$(git hash-object dist/downloads/Patient_Journey_Site_Edition.h5p)"
