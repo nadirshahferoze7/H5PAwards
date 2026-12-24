@@ -1,0 +1,11 @@
+<!doctype html><style>body{margin:0}</style><div id="target"></div>
+<script>window.H5PIntegration={url:location.origin,siteUrl:location.origin,saveFreq:false,postUserStatistics:false,contents:{'cid-1':{contentUrl:location.origin+'/test/content',title:'The Patient Journey',url:location.href,library:'H5P.WillowJourney 1.0',metadata:{title:'The Patient Journey'}}}}</script>
+<script src="core/jquery.js"></script><script src="core/h5p.js"></script><script src="core/h5p-event-dispatcher.js"></script><script src="core/h5p-x-api-event.js"></script><script src="core/h5p-x-api.js"></script><script src="core/h5p-content-type.js"></script><script src="test/H5P.WillowJourney-1.0/journey.js"></script>
+<script>
+window.results=[]
+fetch('test/content/content.json').then(r=>r.json()).then(params=>{
+window.player=H5P.newRunnable({library:'H5P.WillowJourney 1.0',params},1,H5P.jQuery('#target'),false,{standalone:true})
+H5P.instances.push(player)
+player.on('xAPI',e=>results.push(e.data.statement.result))
+})
+</script>
