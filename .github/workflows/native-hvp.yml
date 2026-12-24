@@ -1,0 +1,17 @@
+name: Check Native HVP
+on:
+  push:
+    branches: [native-hvp]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          pip install playwright==1.51.0
+          bash native/run.sh
