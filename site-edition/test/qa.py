@@ -71,10 +71,12 @@ for width,height in [(1440,810),(390,670)]:
 p=page('check.html',reduced=True)
 f=p.frames[-1]
 f.evaluate("""()=>{window.overlap=false;document.addEventListener('play',()=>{if([...document.querySelectorAll('video,audio')].filter(a=>!a.paused).length>1)window.overlap=true},true)}""")
-for i in range(34):advance(f,i)
+for i in range(33):advance(f,i)
 p.wait_for_timeout(350)
 assert not f.evaluate('window.overlap')
 assert f.evaluate("document.querySelector('video').paused && !document.querySelector('audio').paused")
+advance(f,33)
+assert f.evaluate("document.querySelector('video').paused && document.querySelector('audio').paused")
 assert not errors
 print('Reduced motion and rapid advance passed')
 browser.close()
