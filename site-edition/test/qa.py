@@ -35,7 +35,7 @@ def check(p,w,i):
  def geom(x):
   return x.evaluate("""[...document.querySelectorAll('button, h1,h2, input, table, label,video,footer,main p')].map(e=>{let r=e.getBoundingClientRect();return [e.tagName,Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height)]})""")
  assert geom(f)==geom(w),(i,geom(f),geom(w))
- assert f.locator('main').inner_text()==w.locator('main').inner_text(),i
+ assert f.locator('main').inner_text()==w.locator('main').inner_text(),(i,f.locator('main').inner_text(),w.locator('main').inner_text())
  assert f.evaluate("document.querySelector('video').src").endswith('scene-%02d.mp4'%i)
 def advance(page,i):
  page.evaluate("""i=>{
