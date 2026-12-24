@@ -62,7 +62,7 @@ jobs:
               p.locator('#loginbtn').click()
               p.wait_for_timeout(5000)
           validated=0
-          for f in ['Willow_HVP.h5p','Patient_Journey_Moodle.h5p']:
+          for f in ['Willow_HVP.h5p','Patient_Journey_Aligned.h5p']:
               print('TEST',f)
               p.goto(base+'course/modedit.php?add=hvp&course=2&section=0&return=0',timeout=90000)
               p.wait_for_timeout(6000)
@@ -87,11 +87,20 @@ jobs:
           print('deck',deck.bounding_box())
           Path('proof').mkdir(exist_ok=True)
           Path('proof/params.json').write_text(fr.evaluate('Object.values(H5PIntegration.contents)[0].jsonContent'))
+          fr.evaluate("""()=>{window.doubleVoice=0;setInterval(()=>{if([...document.querySelectorAll('video')].filter(v=>!v.muted&&!v.paused&&!v.ended&&v.currentTime>.52&&v.readyState>=2).length>1)doubleVoice++},12)}""")
           for i in range(34):
-              if i:fr.evaluate('i=>H5P.instances[0].jumpToSlide(i)',i)
-              p.wait_for_timeout(460)
-              if i in [0,1,2,5,7,11,14,23,27,32,33]:
-                  deck.screenshot(path=f'proof/{i}.jpg',quality=83)
+              p.wait_for_timeout(1130)
+              print('MEASURE',i,fr.evaluate("""()=>{const s=document.querySelector('.h5p-current'),v=s?.querySelector('video');return [s?.id,v?.paused,v?.currentTime,v?.muted,[...s?.querySelectorAll('.h5p-element,.h5p-element-outer,.h5p-element-inner')||[]].filter(e=>e.scrollHeight>e.clientHeight+3).map(e=>e.innerText.slice(0,22))]}"""))
+              if i in [0,1,2,5,7,8,10,11,14,23,24,27,29,32,33]:
+                  deck.screenshot(path=f'proof/{i}.jpg',quality=88)
+              if i<33:
+                  try:
+                      links=fr.locator('.h5p-current a.h5p-press-to-go')
+                      links.nth(-1 if i in [2,27,29] else 0 if i in [0,5,7,14,24] else 1).click(timeout=1750)
+                  except Exception as e:
+                      print(str(e)[:160])
+                      fr.evaluate('i=>H5P.instances[0].jumpToSlide(i)',i+1)
+          print("OVERLAPS",fr.evaluate('window.doubleVoice'))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
