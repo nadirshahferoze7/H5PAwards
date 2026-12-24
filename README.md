@@ -1,4 +1,10 @@
-[Patient_Journey_Moodle.h5p](https://github.com/nadirshahferoze7/H5PAwards/raw/refs/heads/native-hvp/dist/downloads/Patient_Journey_Moodle.h5p) is the tested 7.26 MB copy for sites with the standard Course Presentation 1.25 libraries installed. Open a new Interactive Content activity and upload it. Wait for the title and slides before saving.\n\nOn a clean Moodle 4.5 test course, the corrected Willow_HVP.h5p passed validation and installed 63 standard libraries. The Hub showed success before the slides were visible. A fresh activity using Patient_Journey_Moodle.h5p then opened all 34 slides in the editor. Save and display loaded the HVP activity.\n\nThe files below are historical. The original Patient_Journey_HVP.h5p omitted Interactive Video 1.27 required by its editor.\n\n# The Patient Journey · Standard HVP edition
+[Patient_Journey_Moodle.h5p](https://github.com/nadirshahferoze7/H5PAwards/raw/refs/heads/native-hvp/dist/downloads/Patient_Journey_Moodle.h5p) is the tested 7.26 MB copy for sites with the standard Course Presentation 1.25 libraries installed. Open a new Interactive Content activity and upload it. Wait for the title and slides before saving.
+
+On a clean Moodle 4.5 test course, the corrected Willow_HVP.h5p passed validation and installed 63 standard libraries. The Hub showed success before the slides were visible. A fresh activity using Patient_Journey_Moodle.h5p then opened all 34 slides in the editor. Save and display loaded the HVP activity.
+
+The files below are historical. The original Patient_Journey_HVP.h5p omitted Interactive Video 1.27 required by its editor.
+
+# The Patient Journey · Standard HVP edition
 
 [Download the native content-only H5P](https://github.com/nadirshahferoze7/H5PAwards/raw/refs/heads/native-hvp/dist/downloads/Patient_Journey_HVP_Content_Only.h5p) · [Full H5P with standard libraries](https://github.com/nadirshahferoze7/H5PAwards/raw/refs/heads/native-hvp/dist/downloads/Patient_Journey_HVP.h5p) · [Editing guide](native/README.md)
 
