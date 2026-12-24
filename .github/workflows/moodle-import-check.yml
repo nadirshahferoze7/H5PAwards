@@ -1,0 +1,69 @@
+name: Check HVP import in a disposable Moodle course
+on:
+  push:
+    branches: [native-hvp]
+    paths: ['.github/workflows/moodle-import-check.yml']
+permissions:
+  contents: read
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli, intl, zip, mbstring, gd, soap, sodium, curl, xml, opcache, exif
+          ini-values: max_input_vars=6000, memory_limit=768M, post_max_size=80M, upload_max_filesize=70M
+      - name: Create isolated test course
+        run: |
+          git clone -q --depth 1 -b MOODLE_405_STABLE https://github.com/moodle/moodle.git "$RUNNER_TEMP/moodle" &
+          clone=$!
+          sudo systemctl start mysql
+          mysql -uroot -proot -e "CREATE DATABASE willow CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+          pip install -q playwright
+          wait "$clone"
+          cd "$RUNNER_TEMP/moodle"
+          git clone -q --depth 1 --recurse-submodules https://github.com/h5p/moodle-mod_hvp.git mod/hvp
+          php admin/cli/install.php --lang=en --wwwroot=http://127.0.0.1:8099 --dataroot="$RUNNER_TEMP/mdl-data" --dbtype=mysqli --dbhost=localhost --dbname=willow --dbuser=root --dbpass=root --fullname=Willow --shortname=Willow --adminuser=admin --adminpass='Local.test99' --adminemail=admin@example.com --agree-license --non-interactive > "$RUNNER_TEMP/install.log" || { tail -30 "$RUNNER_TEMP/install.log"; exit 1; }
+          php -r 'define("CLI_SCRIPT",true);require "config.php";require_once "course/lib.php";set_config("debug",32767);set_config("debugdisplay",0);create_course((object)["category"=>1,"fullname"=>"Willow","shortname"=>"clinic"]);'
+      - name: Test import and editor
+        run: |
+          php -d max_input_vars=6000 -d upload_max_filesize=70M -d post_max_size=80M -d memory_limit=768M -S 127.0.0.1:8099 -t "$RUNNER_TEMP/moodle" > "$RUNNER_TEMP/http.log" 2>&1 &
+          trap 'grep -iE "Fatal error|Uncaught|PHP Warning" "$RUNNER_TEMP/http.log" |tail -10 || true' EXIT
+          python3 -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          pw=sync_playwright().start()
+          b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+          p=b.new_page()
+          p.set_default_timeout(15000)
+          p.on('pageerror',lambda e:print('browser',e.stack[:450]))
+          def log(response):
+              if 'libraryupload' in response.url.lower():
+                  print('HVP response',response.status,response.text()[:480])
+          p.on('response',log)
+          base='http://127.0.0.1:8099/'
+          p.goto(base+'login/index.php')
+          p.fill('#username','admin')
+          p.fill('#password','Local.test99')
+          p.click('#loginbtn')
+          for f in ['Patient_Journey_HVP.h5p','Patient_Journey_HVP_Content_Only.h5p']:
+              print('TEST',f)
+              p.goto(base+'course/modedit.php?add=hvp&course=2&section=0&return=0')
+              p.wait_for_timeout(3000)
+              print(p.locator('body').inner_text()[:600])
+              print('frames',len(p.frames))
+              for frame in p.frames:
+                  if frame.get_by_text('Upload',exact=True).count():
+                      frame.get_by_text('Upload',exact=True).first.click(force=True)
+                      frame.locator('input[type=file]').last.set_input_files('dist/downloads/'+f)
+                      frame.get_by_text('Use',exact=True).last.click()
+                      p.wait_for_timeout(11000)
+                      print('AFTER',frame.locator('body').inner_text()[:650])
+                      print('slides',[(fr.locator('.h5p-slide').count(),fr.locator('body').inner_text()[:160]) for fr in p.frames])
+                      break
+          PY
