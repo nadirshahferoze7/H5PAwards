@@ -21,49 +21,45 @@ jobs:
       - name: Inspect dependencies in the disposable test copy
         run: |
           python3 - <<'PY'
-          import json, zipfile, pathlib, hashlib
+          import json,zipfile,pathlib,hashlib,io,urllib.request
           d=pathlib.Path('dist/downloads')
-          full=zipfile.ZipFile(d/'Patient_Journey_HVP.h5p')
           small=zipfile.ZipFile(d/'Patient_Journey_Moodle.h5p')
-          def key(x):
-              return '{machineName}-{majorVersion}.{minorVersion}'.format(**x)
-          libs={k.split('/')[0]:json.loads(full.read(k)) for k in full.namelist() if k.count('/')==1 and k.endswith('/library.json')}
-          import urllib.request,io
-          sources={k:full for k in libs}
-          for item in ['InteractiveVideo','CoursePresentation']:
-              try:
-                  data=urllib.request.urlopen('https://api.h5p.org/v1/content-types/H5P.'+item,timeout=30).read()
-                  hub=zipfile.ZipFile(io.BytesIO(data))
-                  new={k.split('/')[0]:json.loads(hub.read(k)) for k in hub.namelist() if k.count('/')==1 and k.endswith('/library.json')}
-                  print('Hub',item,len(data),sorted(new))
-                  for k,v in new.items():
-                      if k not in libs:
-                          libs[k]=v
-                          sources[k]=hub
-              except Exception as e: print('Hub',str(e))
-          keep=set()
-          def visit(obj):
-              for group in ['preloadedDependencies','editorDependencies','dynamicDependencies']:
-                  for child in obj.get(group,[]):
-                      name=key(child)
-                      if name not in keep:
-                          keep.add(name)
-                          if name not in libs: print('Missing',name,'from',obj.get('machineName'))
-                          else: visit(libs[name])
-          visit(json.loads(small.read('h5p.json')))
-          print('Retain',sorted(keep),'Omit',sorted(set(libs)-keep))
-          for name,obj in libs.items():
-              if 'H5P.InteractiveVideo' in str(obj):print('references IV',name)
-          out=d/'Willow_HVP.h5p'
-          with zipfile.ZipFile(out,'w') as z:
-              for item in small.infolist():z.writestr(item,small.read(item))
-              for k in sorted(keep):
-                  if k not in sources: continue
-                  package=sources[k]
-                  for item in package.infolist():
-                      if item.filename.startswith(k+'/') and not item.is_dir():
-                          z.writestr(item,package.read(item))
-          print('Package digest',hashlib.sha256(out.read_bytes()).hexdigest(),out.stat().st_size)
+          hub=zipfile.ZipFile(io.BytesIO(urllib.request.urlopen('https://hub-api.h5p.org/v1/content-types/H5P.CoursePresentation',timeout=45).read()))
+          lib={}
+          for k in hub.namelist():
+              if k.endswith('/library.json') and k.count('/')==1:
+                  obj=json.loads(hub.read(k))
+                  lib[obj['machineName']]=obj
+          print('Hub libraries',sorted(k.split('/')[0] for k in hub.namelist() if k.endswith('/library.json')))
+          manifest=json.loads(small.read('h5p.json'))
+          params=json.loads(small.read('content/content.json'))
+          def update(dep):
+              l=lib[dep['machineName']]
+              for k in ('majorVersion','minorVersion'):dep[k]=str(l[k])
+              return dep
+          deps={}
+          def add(name):
+              if name not in deps:
+                  for dep in lib[name].get('preloadedDependencies',[]):add(dep['machineName'])
+                  deps[name]=update(dict(machineName=name))
+          for slide in params['presentation']['slides']:
+              for e in slide['elements']:
+                  if 'action' in e:
+                      name=e['action']['library'].split(' ')[0]
+                      add(name)
+                      e['action']['library']='{machineName} {majorVersion}.{minorVersion}'.format(**deps[name])
+          add('H5P.CoursePresentation')
+          manifest['preloadedDependencies']=list(deps.values())
+          print('Updated manifest',json.dumps(manifest))
+          for filename in ['Willow_HVP.h5p','Willow_Content.h5p']:
+              with zipfile.ZipFile(d/filename,'w',zipfile.ZIP_DEFLATED) as z:
+                  for item in small.infolist():
+                      k=item.filename
+                      z.writestr(item,json.dumps(manifest).encode() if k=='h5p.json' else json.dumps(params,ensure_ascii=False).encode() if k=='content/content.json' else small.read(item))
+                  if filename=='Willow_HVP.h5p':
+                      for k in hub.namelist():
+                          if '/' in k and not k.startswith('content/') and not k.endswith('/'):z.writestr(k,hub.read(k))
+              print('Package digest',filename,hashlib.sha256((d/filename).read_bytes()).hexdigest())
           PY
       - name: Create isolated test course
         run: |
@@ -108,7 +104,7 @@ jobs:
               p.locator('#loginbtn').click()
               p.wait_for_timeout(5000)
           validated=0
-          for f in ['Willow_HVP.h5p','Patient_Journey_Moodle.h5p']:
+          for f in ['Willow_HVP.h5p','Willow_Content.h5p']:
               print('TEST',f)
               p.goto(base+'course/modedit.php?add=hvp&course=2&section=0&return=0',timeout=90000)
               p.wait_for_timeout(6000)
@@ -135,5 +131,5 @@ jobs:
         if: always()
         with:
           name: standard-hvp
-          path: dist/downloads/Willow_HVP.h5p
+          path: dist/downloads/Willow_*.h5p
           retention-days: 2
