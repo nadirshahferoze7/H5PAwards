@@ -1,3 +1,11 @@
+# The Patient Journey · Site edition
+
+[Download the H5P with the website layout](https://github.com/nadirshahferoze7/H5PAwards/raw/refs/heads/willow-site-edition/dist/downloads/Patient_Journey_Site_Edition.h5p) · [Installation and tests](site-edition/README.md)
+
+Use this package for the website controls and flow. It requires the included custom H5P.WillowJourney library. Ask the Moodle administrator to review it before installation. The following notes and links describe the separate stock Version 5 package.
+
+---
+
 # The Patient Journey · Version 5
 
 When asked for the final Version 5 Moodle package, share this direct link.
