@@ -55,7 +55,7 @@ jobs:
               with zipfile.ZipFile(d/filename,'w',zipfile.ZIP_DEFLATED) as z:
                   for item in small.infolist():
                       k=item.filename
-                      z.writestr(item,json.dumps(manifest).encode() if k=='h5p.json' else json.dumps(params,ensure_ascii=False).encode() if k=='content/content.json' else small.read(item))
+                      z.writestr(__import__("copy").copy(item),json.dumps(manifest).encode() if k=='h5p.json' else json.dumps(params,ensure_ascii=False).encode() if k=='content/content.json' else small.read(item))
                   if filename=='Willow_HVP.h5p':
                       for k in hub.namelist():
                           if '/' in k and not k.startswith('content/') and not k.endswith('/'):z.writestr(k,hub.read(k))
@@ -115,12 +115,12 @@ jobs:
                       frame.get_by_text('Upload',exact=True).first.click(force=True)
                       frame.locator('input[type=file]').first.set_input_files('dist/downloads/'+f)
                       frame.get_by_text('Use',exact=True).last.click()
-                      p.wait_for_timeout(20000)
+                      p.wait_for_timeout(16000)
                       print('AFTER',frame.locator('body').inner_text()[:650])
                       print('slides',[(fr.locator('.h5p-slide').count(),fr.locator('body').inner_text()[:160]) for fr in p.frames])
                       validated+=int(any(fr.locator('.h5p-slide').count()==34 for fr in p.frames))
                       if any(fr.locator('.h5p-slide').count()==34 for fr in p.frames):
-                          p.locator('#id_submitbutton').click(timeout=12000)
+                          p.locator('#id_submitbutton').click(timeout=12000,force=True)
                           p.wait_for_timeout(5000)
                           print('Saved?',p.url.split('?')[0],p.locator('body').inner_text()[:550])
                           print('Loaded slide counts',[fr.locator('.h5p-slide').count() for fr in p.frames])
