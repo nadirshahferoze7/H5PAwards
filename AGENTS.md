@@ -1,3 +1,11 @@
+# Current Moodle HVP download
+
+[Patient_Journey_Aligned.h5p](https://github.com/nadirshahferoze7/H5PAwards/raw/refs/heads/hvp-layout/dist/downloads/Patient_Journey_Aligned.h5p) · [Setup, editing and verification](revision/README.md)
+
+Use this 34-slide edition for standard Course Presentation with autoplay. Test in Save and display. On browsers that require interaction, start the first video manually. This branch preserves the earlier downloads for recovery. The older manual-play instructions below apply only to those editions.
+
+## Earlier builds
+
 [Patient_Journey_Moodle.h5p](https://github.com/nadirshahferoze7/H5PAwards/raw/refs/heads/native-hvp/dist/downloads/Patient_Journey_Moodle.h5p) is the tested 7.26 MB copy for sites with the standard Course Presentation 1.25 libraries installed. Open a new Interactive Content activity and upload it. Wait for the title and slides before saving.
 
 On a clean Moodle 4.5 test course, the corrected Willow_HVP.h5p passed validation and installed 63 standard libraries. The Hub showed success before the slides were visible. A fresh activity using Patient_Journey_Moodle.h5p then opened all 34 slides in the editor. Save and display loaded the HVP activity.
